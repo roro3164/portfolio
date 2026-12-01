@@ -36,6 +36,8 @@ import {
   COMPETENCES,
   DEMOS_METIERS,
   CONCEPT_PRIMAPS,
+  DEMARCHE_PRIMAPS,
+  FONCTIONS_PRIMAPS,
   PARCOURS,
   PRINCIPES_DESIGN,
   VISITE_PRIMAPS,
@@ -233,12 +235,33 @@ export default function Portfolio() {
             })}
           </ol>
 
+          {/* Les fonctions, telles que présentées sur primaps.fr */}
+          <div className="mt-24 max-w-2xl">
+            <p className="eyebrow">Le produit côté client</p>
+            <h3 className="h2 mt-4">Ce que Primaps fait pour un restaurant</h3>
+            <p className="lead mt-5">
+              Les maquettes du site de vente primaps.fr, que j&apos;ai aussi
+              conçu : une fonction, un visuel.
+            </p>
+          </div>
+          <ul className="pf-fonctions mt-12">
+            {FONCTIONS_PRIMAPS.map((f, i) => (
+              <li key={f.titre} className={`pf-fonction reveal ${i === 0 || i === 5 ? "is-large" : ""}`}>
+                <div className="pf-fonction-visuel">
+                  <Image src={f.src} alt={f.alt} width={f.largeur} height={f.hauteur} sizes="(min-width: 1024px) 520px, 90vw" className="h-auto max-h-full w-auto max-w-full" />
+                </div>
+                <h4 className="mt-6 text-[19px] font-semibold text-[var(--fort)]">{f.titre}</h4>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-[var(--muted)]">{f.texte}</p>
+              </li>
+            ))}
+          </ul>
+
           <div className="mt-24 max-w-2xl">
             <p className="eyebrow">Le produit en vrai</p>
             <h3 className="h2 mt-4">Une visite, fonction par fonction</h3>
             <p className="lead mt-5">
-              Les écrans de la démo, sur un restaurant fictif : Le Petit
-              Kreuzberg.
+              Les écrans de la démo, sur un restaurant fictif : le Bistrot
+              Fernand. Ils suivent le thème de la page, clair ou sombre.
             </p>
           </div>
           <div className="mt-6 lg:mt-0">
@@ -257,7 +280,7 @@ export default function Portfolio() {
               </Iphone>
             </div>
             <div>
-              <p className="vp-numero">06 · Roulette et fidélité</p>
+              <p className="vp-numero">08 · Roulette et fidélité</p>
               <h3 className="h3 mt-3">Faire revenir les clients</h3>
               <p className="mt-3 max-w-xl text-[16.5px] leading-relaxed text-[var(--muted)]">
                 Le client scanne le QR du comptoir, tourne la roue et gagne un
@@ -291,6 +314,30 @@ export default function Portfolio() {
                 ))}
               </ul>
             </div>
+          </div>
+
+          {/* Démarche et résultats */}
+          <div className="mt-24 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <p className="eyebrow">Ma démarche</p>
+              <h3 className="h2 mt-4">Du terrain à l&apos;écran</h3>
+              <dl className="pf-chiffres mt-10">
+                {DEMARCHE_PRIMAPS.chiffres.map((c) => (
+                  <div key={c.libelle}>
+                    <dt className="text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-none tracking-tight text-[var(--fort)]">{c.valeur}</dt>
+                    <dd className="mt-2 text-[14.5px] leading-snug text-[var(--muted)]">{c.libelle}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <ul className="space-y-5 lg:pt-12">
+              {DEMARCHE_PRIMAPS.principes.map((p) => (
+                <li key={p} className="flex gap-4 text-[16.5px] leading-relaxed text-[var(--prose)]">
+                  <Coche />
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="mt-16">

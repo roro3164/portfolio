@@ -13,6 +13,8 @@ export type EtapeVisite = {
   points: string[];
   /** Écran 1440 × 900 (ou affiche du clip). */
   src: string;
+  /** Version sombre de l'écran : montrée quand la page est en sombre (`src` en clair). */
+  srcSombre?: string;
   clip?: string;
   alt: string;
 };
@@ -28,7 +30,10 @@ function Ordinateur({ etapes, active }: { etapes: EtapeVisite[]; active: number 
             {e.clip ? (
               <Clip src={e.clip} poster={e.src} label={e.alt} className="h-full object-cover object-top" />
             ) : (
-              <Image src={e.src} alt={e.alt} fill sizes="(min-width: 1024px) 580px, 74vw" className="object-cover object-top" />
+              <>
+                <Image src={e.src} alt={e.alt} fill sizes="(min-width: 1024px) 580px, 74vw" className={`object-cover object-top ${e.srcSombre ? "theme-img-clair" : ""}`} />
+                {e.srcSombre ? <Image src={e.srcSombre} alt={e.alt} fill sizes="(min-width: 1024px) 580px, 74vw" className="theme-img-sombre object-cover object-top" /> : null}
+              </>
             )}
           </div>
         ))}
@@ -94,7 +99,7 @@ export function VisitePrimaps({ etapes }: { etapes: EtapeVisite[] }) {
                 <div className="vp-tel-ecran">
                   <Image
                     src="/portfolio/primaps/m-site-mobile.webp"
-                    alt="Le site du Petit Kreuzberg sur téléphone, créé avec Primaps"
+                    alt="Le site du Bistrot Fernand sur téléphone, créé avec Primaps"
                     width={390}
                     height={3200}
                     sizes="170px"

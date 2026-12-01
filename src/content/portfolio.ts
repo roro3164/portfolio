@@ -51,58 +51,84 @@ export const CONCEPT_PRIMAPS = [
   },
 ] as const;
 
-/** Visite du produit : un écran réel de la démo (restaurant fictif « Le Petit Kreuzberg ») par fonction. */
+/** Visite du produit : un écran réel de la démo (restaurant fictif « Bistrot Fernand ») par fonction, en clair et en sombre. */
 export const VISITE_PRIMAPS = [
   {
+    id: "aujourdhui",
+    numero: "01 · Aujourd'hui",
+    titre: "Tout le service sur un seul écran",
+    texte:
+      "L'écran d'arrivée tient sans défilement : commandes à accepter présentées comme des tickets, réservations du jour, avis sans réponse, plat du jour sur l'ardoise et chiffres du mois. Un geste suffit pour chaque action.",
+    points: ["Sans défilement sur ordinateur", "Objets du métier : tickets, ardoise", "Une action par carte"],
+    src: "/portfolio/primaps/m-aujourdhui.webp",
+    srcSombre: "/portfolio/primaps/m-aujourdhui-sombre.webp",
+    alt: "Primaps, écran Aujourd'hui : commandes, réservations, avis et plat du jour du Bistrot Fernand",
+  },
+  {
     id: "visibilite",
-    numero: "01 · Visibilité locale",
+    numero: "02 · Visibilité locale",
     titre: "Où le restaurant apparaît sur Google Maps, rue par rue",
     texte:
-      "Primaps interroge Google sur une grille de 49 points autour du restaurant et affiche sa position à chaque endroit, face à ses concurrents. Le restaurateur voit d'un coup d'œil où il perd des clients, avec les priorités pour remonter.",
-    points: ["Grille de positions", "Classement des concurrents", "Priorités d'action"],
+      "Primaps interroge Google sur une grille de 49 points autour du restaurant et affiche sa position à chaque endroit, face à ses concurrents. Le restaurateur voit d'un coup d'œil où il perd des clients, avec les priorités pour remonter et ce que les clients font sur sa fiche.",
+    points: ["Grille de positions", "Classement des concurrents", "Actions des clients sur la fiche"],
     src: "/portfolio/primaps/m-visibilite.webp",
-    alt: "Primaps, carte des positions Google Maps autour du restaurant",
+    srcSombre: "/portfolio/primaps/m-visibilite-sombre.webp",
+    alt: "Primaps, carte des positions Google Maps autour du Bistrot Fernand",
   },
   {
     id: "avis",
-    numero: "02 · Fiche et avis Google",
+    numero: "03 · Fiche Google et avis",
     titre: "Répondre à chaque avis, avec l'aide de l'IA",
     texte:
-      "Tous les avis Google arrivent au même endroit, ceux sans réponse en premier. L'IA propose une réponse ; le restaurateur la relit, la modifie s'il veut, et l'envoie.",
-    points: ["Réponses proposées par l'IA", "Note et volume d'avis", "Fiche Google à jour"],
+      "La fiche Google et ses avis réunis dans une rubrique. Les avis sans réponse arrivent en premier ; l'IA (Claude) prépare une réponse que le restaurateur relit et envoie. Rien ne part sans sa validation.",
+    points: ["Réponses préparées par l'IA", "Validation avant envoi", "Fiche Google modifiable ici"],
     src: "/portfolio/primaps/m-avis.webp",
-    alt: "Primaps, réponses aux avis Google avec l'aide de l'IA",
+    srcSombre: "/portfolio/primaps/m-avis-sombre.webp",
+    alt: "Primaps, réponse à un avis Google préparée par l'IA",
+  },
+  {
+    id: "carte",
+    numero: "04 · Ma carte",
+    titre: "Une seule carte, reprise partout",
+    texte:
+      "Les plats se modifient sur place, la carte s'importe depuis une photo et l'IA corrige les fautes. Cette carte alimente le menu du site, le click & collect et le menu QR : un prix changé une fois est à jour partout.",
+    points: ["Import par photo", "Correction par l'IA", "Reliée au site et aux commandes"],
+    src: "/portfolio/primaps/m-carte.webp",
+    srcSombre: "/portfolio/primaps/m-carte-sombre.webp",
+    alt: "Primaps, Ma carte : plats, catégories et ardoise du plat du jour",
   },
   {
     id: "site",
-    numero: "03 · Site et constructeur",
-    titre: "Un vrai site, modifiable en un clic",
+    numero: "05 · Site et constructeur",
+    titre: "Un vrai site, prérempli et modifiable en un clic",
     texte:
-      "Plus de 30 templates dessinés pour les restaurants, snacks, pizzerias, boulangeries et fleuristes, chacun avec sa direction artistique et ses animations. Le commerçant clique sur un texte ou une photo et le change directement sur la page, sans rien connaître au web. Il passe d'un template à l'autre quand il veut : tout son contenu suit. Le site parle plusieurs langues et ses boutons (réserver, commander) mènent droit aux modules Primaps.",
-    points: ["Plus de 30 templates", "Tout se modifie au clic", "Changer de template sans rien perdre", "Plusieurs langues"],
+      "Le formulaire du site arrive déjà rempli par la fiche Google et la carte. Plus de 30 templates dessinés pour les restaurants, snacks, pizzerias, boulangeries et fleuristes ; le commerçant clique sur un texte ou une photo et le change sur la page, et passe d'un template à l'autre sans rien perdre.",
+    points: ["Formulaire prérempli", "Plus de 30 templates", "Tout se modifie au clic", "Plusieurs langues"],
     src: "/portfolio/clips/editeur.jpg",
     clip: "/portfolio/clips/editeur.mp4",
-    alt: "Primaps, constructeur de site : le site du Bistrot des Musées ouvert dans l'éditeur, clic sur le titre, choix du template, puis la carte",
+    alt: "Primaps, constructeur de site : clic sur le titre, choix du template, puis la carte",
   },
   {
     id: "reservations",
-    numero: "04 · Réservations",
+    numero: "06 · Réservations",
     titre: "Le service du soir, table par table",
     texte:
-      "Chaque restaurant a son plan de salle dessiné à l'échelle : salle, bar, terrasse, étage. Les réservations du site et de la fiche Google s'y placent table par table, sur la frise du service : libres, réservées, à table ou en retard. Aucune commission par couvert.",
-    points: ["Plan de salle à l'échelle", "Frise du service", "Sans commission"],
+      "Chaque restaurant a son plan de salle à l'échelle : salle, bar, terrasse. Les réservations du site et de la fiche Google s'y placent table par table : libres, réservées, à table ou en retard. Aucune commission par couvert.",
+    points: ["Plan de salle à l'échelle", "Retards signalés", "Sans commission"],
     src: "/portfolio/primaps/m-reservations.webp",
-    alt: "Primaps, module Réservations avec le plan de salle du Bistrot Fernand, terrasse comprise",
+    srcSombre: "/portfolio/primaps/m-reservations-sombre.webp",
+    alt: "Primaps, plan de salle du Bistrot Fernand avec les réservations du soir",
   },
   {
     id: "commandes",
-    numero: "05 · Click & collect",
-    titre: "Les commandes à emporter, payées d'avance",
+    numero: "07 · Click & collect",
+    titre: "Les commandes à emporter, en colonnes",
     texte:
-      "Le client commande et paie sur le site. En cuisine, chaque commande avance de colonne en colonne : reçue, en préparation, prête, récupérée. Là encore, sans commission.",
-    points: ["Paiement en ligne", "Suivi en cuisine", "Créneaux de retrait"],
+      "Le client commande et paie sur le site. En cuisine, chaque commande avance de colonne en colonne, colorée par étape : à accepter, en préparation, prête. Une rupture se signale en un geste.",
+    points: ["Colonnes colorées par étape", "Ruptures en un geste", "Sans commission"],
     src: "/portfolio/primaps/m-commandes.webp",
-    alt: "Primaps, suivi des commandes click & collect en cuisine",
+    srcSombre: "/portfolio/primaps/m-commandes-sombre.webp",
+    alt: "Primaps, commandes à emporter rangées par étape",
   },
 ];
 
@@ -574,3 +600,32 @@ export const COMPETENCES = [
     ],
   },
 ];
+
+/** Les fonctions vues depuis le site de vente primaps.fr : maquettes détourées. */
+export const FONCTIONS_PRIMAPS = [
+  { titre: "Fiche Google gérée", texte: "Catégories, horaires, photos et un post par semaine, autour des mots-clés du quartier.", src: "/portfolio/primaps/fr/fiche.webp", largeur: 1144, hauteur: 1075, alt: "Fiche Google du Bistrot Fernand et son site sur téléphone" },
+  { titre: "Site relié à la fiche", texte: "Rapide, pensé pour le mobile, avec réservation et commande intégrées.", src: "/portfolio/primaps/fr/site.webp", largeur: 936, hauteur: 774, alt: "Site du Bistrot Fernand sur ordinateur et téléphone" },
+  { titre: "Position sur Google Maps", texte: "48 points de mesure autour du restaurant, score de visibilité et zones dans le top 3.", src: "/portfolio/primaps/fr/position.webp", largeur: 888, hauteur: 1053, alt: "Carte de visibilité locale avec le score du restaurant" },
+  { titre: "Avis sous 48 h", texte: "Réponses rédigées avec les mots-clés locaux, validées en un clic.", src: "/portfolio/primaps/fr/avis.webp", largeur: 1095, hauteur: 731, alt: "Nouvel avis cinq étoiles et réponse du propriétaire publiée" },
+  { titre: "Roue cadeau", texte: "Après le repas, le client tourne la roue ; son lot le fait revenir et un avis lui est proposé.", src: "/portfolio/primaps/fr/roue.webp", largeur: 721, hauteur: 1053, alt: "Roue cadeau sur téléphone" },
+  { titre: "Réservations sans commission", texte: "Plan de salle, créneaux, confirmations et rappels, 0 € par couvert.", src: "/portfolio/primaps/fr/reservations.webp", largeur: 1200, hauteur: 914, alt: "Plan de salle sur tablette et prise de réservation sur téléphone" },
+  { titre: "Carte de fidélité", texte: "Dans le téléphone du client, sans application, un tampon par passage.", src: "/portfolio/primaps/fr/fidelite.webp", largeur: 604, hauteur: 1129, alt: "Carte de fidélité sur téléphone avec son QR" },
+];
+
+/** Démarche et résultats, chiffres réels. */
+export const DEMARCHE_PRIMAPS = {
+  chiffres: [
+    { valeur: "≈ 50", libelle: "restaurateurs en panel" },
+    { valeur: "54", libelle: "retours traités un par un" },
+    { valeur: "+100 %", libelle: "d'interactions sur la fiche du Bistrot des Musées en 3 mois" },
+    { valeur: "2e", libelle: "sur Google Maps pour « bistrot Montpellier »" },
+  ],
+  principes: [
+    "Partir du terrain : visites de restaurants et panel d'une cinquantaine de restaurateurs.",
+    "Garder le plus simple : une fonction utilisée par 1 % des gens n'a pas sa place.",
+    "Tout relier : la fiche Google remplit le site, la carte alimente le site et les commandes.",
+    "Un écran se comprend en plein service : un seul niveau d'en-tête, deux styles de bouton.",
+    "Des composants communs partout, un mode sombre complet, du téléphone au grand écran.",
+    "Chaque retouche validée en capture à chaque largeur, tests Vitest et contrôles Playwright.",
+  ],
+};
