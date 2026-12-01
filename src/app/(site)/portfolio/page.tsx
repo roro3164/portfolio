@@ -23,6 +23,7 @@ import {
   Plug,
   ShieldCheck,
   Rocket,
+  ShoppingBag,
 } from "lucide-react";
 import Link from "next/link";
 import { FondPortfolio } from "@/components/site/FondPortfolio";
@@ -83,10 +84,12 @@ const ICONES_COMPETENCES_PRIMAPS = {
 } as const;
 
 const ICONES_COMPETENCES = {
-  "Front-end": Code2,
-  "Back-end & données": Database,
-  "IA & automatisation": BrainCircuit,
-  "Design & e-commerce": PenTool,
+  design: PenTool,
+  front: Code2,
+  back: Database,
+  ia: BrainCircuit,
+  ecommerce: ShoppingBag,
+  seo: Search,
 } as const;
 
 // Les 4 couleurs des cartes 01-04 (violet, vert, bleu, rose), puis or et cyan.
@@ -622,28 +625,41 @@ export default function Portfolio() {
           <h2 id="competences-titre" className="h2 mt-4">
             Du design à la production
           </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="lead mt-5 max-w-2xl">
+            Six domaines que je pratique au quotidien, chacun prouvé par un projet en ligne.
+          </p>
+          <ul className="pf-domaines mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {COMPETENCES.map((c) => {
-              const Icone = ICONES_COMPETENCES[c.titre as keyof typeof ICONES_COMPETENCES] ?? Code2;
+              const Icone = ICONES_COMPETENCES[c.icone];
               return (
-                <div key={c.titre} data-couleur={c.couleur} className="reveal carte-laser lent pf-lueur relative p-6">
+                <li key={c.titre} data-couleur={c.couleur} className="reveal carte-laser lent pf-lueur relative flex flex-col p-6">
                   <span className="pf-spot" aria-hidden="true" />
-                  <span className="icone-service" aria-hidden="true">
-                    <Icone className="h-[18px] w-[18px]" strokeWidth={2} />
-                  </span>
-                  <h3 className="mt-5 text-[1.15rem] font-bold text-white">{c.titre}</h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {c.items.map((it) => (
-                      <li key={it} className="flex gap-2.5 text-[15px] leading-relaxed text-[var(--muted)]">
-                        <Coche />
-                        <span>{it}</span>
+                  <div className="flex items-center gap-3.5">
+                    <span className="icone-service" aria-hidden="true">
+                      <Icone className="h-[18px] w-[18px]" strokeWidth={2} />
+                    </span>
+                    <h3 className="text-[1.15rem] font-bold text-white">{c.titre}</h3>
+                  </div>
+                  <p className="mt-4 text-[15.5px] font-medium leading-snug text-[var(--fort)]">{c.accroche}</p>
+                  <ul className="pf-preuves mt-5">
+                    {c.preuves.map((p) => (
+                      <li key={p.texte}>
+                        <span className="pf-preuve-projet">{p.projet}</span>
+                        <span>{p.texte}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
+                  <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                    {c.outils.map((o) => (
+                      <li key={o} className="chip-teinte" data-couleur={c.couleur}>
+                        {o}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </section>
 

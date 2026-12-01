@@ -169,68 +169,68 @@ export const DEMOS_METIERS: DemoMetier[] = [
     id: "restaurant",
     libelle: "Restaurant",
     templates: [
-      ["Restaurant 1", "Bodega andalouse"],
-      ["Restaurant 2", "Bistrot vitré sombre"],
-      ["Restaurant 3", "Bar à vins pierre et terracotta"],
-      ["Restaurant 4", "Bistrot parisien Didone"],
-      ["Restaurant 5", "Bistronomie laiton"],
-      ["Restaurant 6", "Méditerranéen sable et ocre"],
-      ["Restaurant 7", "Grill kraft et fumée"],
-      ["Restaurant 8", "Riad en arches"],
-      ["Restaurant 9", "Classique vert forêt et or"],
-      ["Bar 1", "Saloon whiskey"],
+      ["Casa Alma", "Bodega andalouse"],
+      ["Maison Verrière", "Bistrot vitré sombre"],
+      ["Pierre & Vigne", "Bar à vins pierre et terracotta"],
+      ["Le Petit Didot", "Bistrot parisien Didone"],
+      ["Orpaline", "Bistronomie laiton"],
+      ["Calanque", "Méditerranéen sable et ocre"],
+      ["Sarment", "Grill kraft et fumée"],
+      ["Riad Yasmine", "Riad en arches"],
+      ["Old Barrel", "Saloon whiskey"],
     ],
   },
   {
     id: "asiatique",
     libelle: "Asiatique",
     templates: [
-      ["Asiatique 1", "Izakaya laque et or"],
-      ["Asiatique 2", "Sushi bar en scène"],
-      ["Asiatique 3", "Izakaya de nuit, lanternes"],
-      ["Asiatique 4", "Table japonaise épurée"],
-      ["Asiatique 5", "Zen washi et vermillon"],
-      ["Asiatique 6", "Wok terracotta"],
+      ["Kaizen", "Sushi bar en scène"],
+      ["Chōchin", "Izakaya de nuit, lanternes"],
+      ["Hinoki", "Table japonaise épurée"],
+      ["Wok & Terre", "Wok terracotta"],
     ],
   },
   {
     id: "snack",
     libelle: "Snack, burger et pizza",
     templates: [
-      ["Snack 1", "Pop solaire"],
-      ["Snack 2", "Kebab charbon et laiton"],
-      ["Snack 3", "Kebab en arche"],
-      ["Snack 4", "Affiche street"],
-      ["Burger 1", "Diner juke-box"],
-      ["Burger 2", "Béton et affiches"],
-      ["Burger 3", "Steakhouse noir"],
-      ["Burger 4", "Comptoir pastel"],
-      ["Burger 7", "Smash pop turquoise"],
-      ["Pizzeria 2", "Feu de bois nocturne"],
+      ["Soleil Snack", "Pop solaire"],
+      ["Charbon", "Kebab charbon et laiton"],
+      ["L'Arche", "Kebab en arche"],
+      ["Street Döner", "Affiche street"],
+      ["Juke Burger", "Diner juke-box"],
+      ["Béton Burger", "Béton et affiches"],
+      ["Black Angus", "Steakhouse noir"],
+      ["Pastel Burger", "Comptoir pastel"],
+      ["Smash Club", "Smash pop turquoise"],
+      ["Forno Nero", "Feu de bois nocturne"],
     ],
   },
   {
     id: "boulangerie",
-    libelle: "Boulangerie, pâtisserie et café",
+    libelle: "Boulangerie et pâtisserie",
     templates: [
-      ["Boulangerie 1", "Boulangerie de quartier"],
-      ["Pâtisserie 1", "Pop gourmand"],
-      ["Coffee shop 1", "Coffee shop premium"],
+      ["manon", "Boulangerie de quartier"],
+      ["Le Fournil", "Fournil à l'ancienne"],
+      ["Sucre Pop", "Pop gourmand"],
+      ["Maison Praline", "Maison pâtissière"],
     ],
   },
   {
     id: "fleuriste",
     libelle: "Fleuriste",
     templates: [
-      ["Fleuriste 1", "Atelier crème et vert"],
-      ["Fleuriste 2", "Serre nocturne"],
-      ["Fleuriste 3", "Atelier botanique"],
+      ["Lierre & Lys", "Atelier crème et vert"],
+      ["Lierre & Lys", "Serre nocturne"],
+      ["Lierre & Lys", "Atelier botanique"],
     ],
   },
   {
     id: "decoration",
     libelle: "Décoration",
-    templates: [["Décoration 1", "Éditorial papier"]],
+    templates: [
+      ["Décoration 1", "Éditorial papier"],
+    ],
   },
 ];
 
@@ -559,46 +559,87 @@ export const TEMPLATES: Template[] = [
   },
 ];
 
-export const COMPETENCES = [
+/** « Du design à la production » : six domaines, chacun prouvé par des projets en ligne. */
+export type Competence = {
+  titre: string;
+  couleur: "violet" | "bleu" | "vert" | "rose" | "or" | "cyan";
+  icone: "design" | "front" | "back" | "ia" | "ecommerce" | "seo";
+  accroche: string;
+  preuves: { projet: string; texte: string }[];
+  outils: string[];
+};
+export const COMPETENCES: Competence[] = [
+  {
+    titre: "Design UI/UX",
+    couleur: "violet",
+    icone: "design",
+    accroche: "Je dessine avant de coder, et je valide sur le terrain.",
+    preuves: [
+      { projet: "Primaps", texte: "Dashboard complet en clair et sombre, du téléphone au grand écran, confronté à un panel de 50 restaurateurs." },
+      { projet: "Templates", texte: "Plus de 30 templates de sites, chacun avec sa direction artistique, ses composants et ses animations." },
+      { projet: "Figma", texte: "Maquettes, prototypes et design system en tokens, repris tels quels dans le code." },
+    ],
+    outils: ["Figma", "Design system", "Prototypage", "Recherche utilisateur", "Accessibilité"],
+  },
   {
     titre: "Front-end",
-    couleur: "violet",
-    items: [
-      "React, Next.js (App Router)",
-      "TypeScript",
-      "Tailwind CSS, animations (GSAP, Motion)",
-      "Accessibilité, performance, responsive",
-    ],
-  },
-  {
-    titre: "Back-end & données",
-    couleur: "vert",
-    items: [
-      "Supabase : Postgres, RLS, Realtime, fonctions",
-      "API REST, webhooks, Stripe",
-      "Imports et synchronisations d'API",
-      "Tests (Vitest, Playwright), CI, Vercel",
-    ],
-  },
-  {
-    titre: "IA & automatisation",
     couleur: "bleu",
-    items: [
-      "Agents IA avec Claude Code et MCP",
-      "Orchestration multi-agents",
-      "Génération et contrôle de contenu",
-      "Automatisations planifiées (cron, Actions)",
+    icone: "front",
+    accroche: "Des interfaces rapides, animées avec retenue, solides sur mobile.",
+    preuves: [
+      { projet: "Primaps", texte: "Éditeur de site visuel : on clique sur un élément pour le modifier, on change de template sans rien perdre." },
+      { projet: "Primaps", texte: "Application installable, commandes et réservations en temps réel, alerte sonore en cuisine." },
+      { projet: "Portfolio", texte: "Ce site : thème clair et sombre, démos et templates embarqués en direct dans les appareils." },
     ],
+    outils: ["React 19", "Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Motion"],
   },
   {
-    titre: "Design & e-commerce",
-    couleur: "rose",
-    items: [
-      "Design UI/UX, systèmes de composants",
-      "Templates de sites et maquettes",
-      "Shopify : thèmes Liquid sur mesure",
-      "SEO technique et local",
+    titre: "Back-end et données",
+    couleur: "vert",
+    icone: "back",
+    accroche: "Des données propres, isolées client par client et reliées entre elles.",
+    preuves: [
+      { projet: "Primaps", texte: "Base Postgres multi-établissements, chaque client isolé par Row Level Security, migrations versionnées." },
+      { projet: "Primaps", texte: "Moteur de réservation : plan de salle, placement automatique des tables, rappels planifiés." },
+      { projet: "Primaps", texte: "Abonnements et paiements Stripe, webhooks, e-mails transactionnels, cartes Google Wallet." },
     ],
+    outils: ["Supabase", "PostgreSQL", "API REST", "Stripe", "Webhooks", "pg_cron"],
+  },
+  {
+    titre: "IA et agents",
+    couleur: "rose",
+    icone: "ia",
+    accroche: "L'IA là où elle fait gagner du temps, toujours sous contrôle humain.",
+    preuves: [
+      { projet: "Agence IA", texte: "Une équipe d'agents IA : un agent par métier, un orchestrateur qui répartit les tâches et suit leur avancement." },
+      { projet: "Primaps", texte: "Réponses aux avis Google rédigées par Claude puis validées par le restaurateur ; carte importée depuis une photo." },
+      { projet: "Visuels", texte: "Images générées puis détourées avec Gemini et Canva, intégrées directement dans les templates." },
+    ],
+    outils: ["Claude API", "Claude Code", "MCP", "Gemini", "Prompt engineering"],
+  },
+  {
+    titre: "E-commerce",
+    couleur: "or",
+    icone: "ecommerce",
+    accroche: "Des catalogues de milliers de produits, tenus à jour sans ressaisie.",
+    preuves: [
+      { projet: "LumiNice", texte: "Boutique Shopify de 15 000 produits, stock et prix synchronisés chaque heure avec l'API du fournisseur." },
+      { projet: "Maison Ribier", texte: "Catalogue de lunettes de luxe repris marque par marque : 455 produits, plus de 4 400 photos posées." },
+      { projet: "Shopify", texte: "Thèmes Liquid sur mesure, filtres par univers, parcours d'achat testé jusqu'au paiement." },
+    ],
+    outils: ["Shopify", "Liquid", "API fournisseurs", "Traitement d'images", "GitHub Actions"],
+  },
+  {
+    titre: "SEO et mise en production",
+    couleur: "cyan",
+    icone: "seo",
+    accroche: "Être trouvé sur Google, et que tout tienne une fois en ligne.",
+    preuves: [
+      { projet: "Bistrot des Musées", texte: "Site et fiche Google suivis : deux fois plus d'apparitions sur Google, 2e sur Maps pour « bistrot Montpellier »." },
+      { projet: "LumiNice", texte: "14 900 redirections et données structurées pour garder le référencement de l'ancien site." },
+      { projet: "Primaps", texte: "Tests unitaires et de bout en bout, intégration continue, déploiement sur Vercel, erreurs suivies avec Sentry." },
+    ],
+    outils: ["SEO technique", "SEO local", "Vitest", "Playwright", "Vercel", "Sentry"],
   },
 ];
 

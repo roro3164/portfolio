@@ -98,7 +98,7 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
           ←
         </button>
         <div className="vt-nom" aria-live="polite">
-          <b key={nom}>{nom}</b>
+          <b key={`${m}-${i}`}>{nom}</b>
           <span>{style}</span>
         </div>
         <div className="vt-compte">
@@ -106,11 +106,11 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
             {String(i + 1).padStart(2, "0")} <i>/ {String(n).padStart(2, "0")}</i>
           </span>
           <div className="vt-points">
-            {metier.templates.map(([t], k) => (
+            {metier.templates.map(([t, st], k) => (
               <button
-                key={t}
+                key={k}
                 type="button"
-                aria-label={t}
+                aria-label={`${t}, ${st}`}
                 aria-current={k === i || undefined}
                 onClick={() => setI(k)}
               />
@@ -124,7 +124,7 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
           Plein écran ↗
         </a>
       </div>
-      <p className="vt-aide">Même contenu, autre template : faites défiler dans les écrans pour parcourir le site.</p>
+      <p className="vt-aide">Chaque template a son univers, ses photos et ses animations : faites défiler dans les écrans.</p>
     </div>
   );
 }
