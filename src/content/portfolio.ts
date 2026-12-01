@@ -52,62 +52,96 @@ export const CONCEPT_PRIMAPS = [
   },
 ] as const;
 
-/** Visite du produit : un écran réel de la démo (restaurant fictif « Le Petit Kreuzberg ») par fonction. */
+/** Visite du produit : un écran réel de la démo (restaurant fictif « Bistrot Fernand ») par fonction, en clair et en sombre. */
 export const VISITE_PRIMAPS = [
   {
+    id: "aujourdhui",
+    tel: "/portfolio/primaps/tel-aujourdhui.webp",
+    telSombre: "/portfolio/primaps/tel-aujourdhui-sombre.webp",
+    numero: "01 · Aujourd'hui",
+    titre: "Tout le service sur un seul écran",
+    texte:
+      "L'écran d'arrivée tient sans défilement : commandes à accepter présentées comme des tickets, réservations du jour, avis sans réponse, plat du jour sur l'ardoise et chiffres du mois. Un geste suffit pour chaque action.",
+    points: ["Sans défilement sur ordinateur", "Objets du métier : tickets, ardoise", "Une action par carte"],
+    src: "/portfolio/primaps/m-aujourdhui.webp",
+    srcSombre: "/portfolio/primaps/m-aujourdhui-sombre.webp",
+    alt: "Primaps, écran Aujourd'hui : commandes, réservations, avis et plat du jour du Bistrot Fernand",
+  },
+  {
     id: "visibilite",
-    numero: "01 · Visibilité locale",
+    tel: "/portfolio/primaps/tel-visibilite.webp",
+    telSombre: "/portfolio/primaps/tel-visibilite-sombre.webp",
+    numero: "02 · Visibilité locale",
     titre: "Où le restaurant apparaît sur Google Maps, rue par rue",
     texte:
-      "Primaps interroge Google sur une grille de 49 points autour du restaurant et affiche sa position à chaque endroit, face à ses concurrents. Le restaurateur voit d'un coup d'œil où il perd des clients, avec les priorités pour remonter.",
-    points: ["Grille de positions", "Classement des concurrents", "Priorités d'action"],
+      "Primaps interroge Google sur une grille de 49 points autour du restaurant et affiche sa position à chaque endroit, face à ses concurrents. Le restaurateur voit d'un coup d'œil où il perd des clients, avec les priorités pour remonter et ce que les clients font sur sa fiche.",
+    points: ["Grille de positions", "Classement des concurrents", "Actions des clients sur la fiche"],
     src: "/portfolio/primaps/m-visibilite.webp",
-    mobile: "/portfolio/primaps/tel-visibilite.webp",
-    alt: "Primaps, carte des positions Google Maps autour du restaurant",
+    srcSombre: "/portfolio/primaps/m-visibilite-sombre.webp",
+    alt: "Primaps, carte des positions Google Maps autour du Bistrot Fernand",
   },
   {
     id: "avis",
-    numero: "02 · Fiche et avis Google",
+    tel: "/portfolio/primaps/tel-avis.webp",
+    telSombre: "/portfolio/primaps/tel-avis-sombre.webp",
+    numero: "03 · Fiche Google et avis",
     titre: "Répondre à chaque avis, avec l'aide de l'IA",
     texte:
-      "Tous les avis Google arrivent au même endroit, ceux sans réponse en premier. L'IA propose une réponse ; le restaurateur la relit, la modifie s'il veut, et l'envoie.",
-    points: ["Réponses proposées par l'IA", "Note et volume d'avis", "Fiche Google à jour"],
+      "La fiche Google et ses avis réunis dans une rubrique. Les avis sans réponse arrivent en premier ; l'IA (Claude) prépare une réponse que le restaurateur relit et envoie. Rien ne part sans sa validation.",
+    points: ["Réponses préparées par l'IA", "Validation avant envoi", "Fiche Google modifiable ici"],
     src: "/portfolio/primaps/m-avis.webp",
-    mobile: "/portfolio/primaps/tel-avis.webp",
-    alt: "Primaps, réponses aux avis Google avec l'aide de l'IA",
+    srcSombre: "/portfolio/primaps/m-avis-sombre.webp",
+    alt: "Primaps, réponse à un avis Google préparée par l'IA",
+  },
+  {
+    id: "carte",
+    tel: "/portfolio/primaps/tel-carte.webp",
+    telSombre: "/portfolio/primaps/tel-carte-sombre.webp",
+    numero: "04 · Ma carte",
+    titre: "Une seule carte, reprise partout",
+    texte:
+      "Les plats se modifient sur place, la carte s'importe depuis une photo et l'IA corrige les fautes. Cette carte alimente le menu du site, le click & collect et le menu QR : un prix changé une fois est à jour partout.",
+    points: ["Import par photo", "Correction par l'IA", "Reliée au site et aux commandes"],
+    src: "/portfolio/primaps/m-carte.webp",
+    srcSombre: "/portfolio/primaps/m-carte-sombre.webp",
+    alt: "Primaps, Ma carte : plats, catégories et ardoise du plat du jour",
   },
   {
     id: "site",
-    numero: "03 · Site et constructeur",
-    titre: "Un vrai site, modifiable en un clic",
+    numero: "05 · Site et constructeur",
+    titre: "Un vrai site, prérempli et modifiable en un clic",
     texte:
-      "Plus de 30 templates dessinés pour les restaurants, snacks, pizzerias, boulangeries et fleuristes, chacun avec sa direction artistique et ses animations. Le commerçant clique sur un texte ou une photo et le change directement sur la page, sans rien connaître au web. Il passe d'un template à l'autre quand il veut : tout son contenu suit. Le site parle plusieurs langues et ses boutons (réserver, commander) mènent droit aux modules Primaps.",
-    points: ["Plus de 30 templates", "Tout se modifie au clic", "Changer de template sans rien perdre", "Plusieurs langues"],
+      "Le formulaire du site arrive déjà rempli par la fiche Google et la carte. Plus de 30 templates dessinés pour les restaurants, snacks, pizzerias, boulangeries et fleuristes ; le commerçant clique sur un texte ou une photo et le change sur la page, et passe d'un template à l'autre sans rien perdre.",
+    points: ["Formulaire prérempli", "Plus de 30 templates", "Tout se modifie au clic", "Plusieurs langues"],
     src: "/portfolio/clips/editeur.jpg",
     clip: "/portfolio/clips/editeur.mp4",
-    alt: "Primaps, constructeur de site : le site du Bistrot des Musées ouvert dans l'éditeur, clic sur le titre, choix du template, puis la carte",
+    alt: "Primaps, constructeur de site : clic sur le titre, choix du template, puis la carte",
   },
   {
     id: "reservations",
-    numero: "04 · Réservations",
+    tel: "/portfolio/primaps/tel-reservations.webp",
+    telSombre: "/portfolio/primaps/tel-reservations-sombre.webp",
+    numero: "06 · Réservations",
     titre: "Le service du soir, table par table",
     texte:
-      "Chaque restaurant a son plan de salle dessiné à l'échelle : salle, bar, terrasse, étage. Les réservations du site et de la fiche Google s'y placent table par table, sur la frise du service : libres, réservées, à table ou en retard. Aucune commission par couvert.",
-    points: ["Plan de salle à l'échelle", "Frise du service", "Sans commission"],
+      "Chaque restaurant a son plan de salle à l'échelle : salle, bar, terrasse. Les réservations du site et de la fiche Google s'y placent table par table : libres, réservées, à table ou en retard. Aucune commission par couvert.",
+    points: ["Plan de salle à l'échelle", "Retards signalés", "Sans commission"],
     src: "/portfolio/primaps/m-reservations.webp",
-    mobile: "/portfolio/primaps/tel-reservations.webp",
-    alt: "Primaps, module Réservations avec le plan de salle du Bistrot Fernand, terrasse comprise",
+    srcSombre: "/portfolio/primaps/m-reservations-sombre.webp",
+    alt: "Primaps, plan de salle du Bistrot Fernand avec les réservations du soir",
   },
   {
     id: "commandes",
-    numero: "05 · Click & collect",
-    titre: "Les commandes à emporter, payées d'avance",
+    tel: "/portfolio/primaps/tel-commandes.webp",
+    telSombre: "/portfolio/primaps/tel-commandes-sombre.webp",
+    numero: "07 · Click & collect",
+    titre: "Les commandes à emporter, en colonnes",
     texte:
-      "Le client commande et paie sur le site. En cuisine, chaque commande avance de colonne en colonne : reçue, en préparation, prête, récupérée. Là encore, sans commission.",
-    points: ["Paiement en ligne", "Suivi en cuisine", "Créneaux de retrait"],
+      "Le client commande et paie sur le site. En cuisine, chaque commande avance de colonne en colonne, colorée par étape : à accepter, en préparation, prête. Une rupture se signale en un geste.",
+    points: ["Colonnes colorées par étape", "Ruptures en un geste", "Sans commission"],
     src: "/portfolio/primaps/m-commandes.webp",
-    mobile: "/portfolio/primaps/tel-commandes.webp",
-    alt: "Primaps, suivi des commandes click & collect en cuisine",
+    srcSombre: "/portfolio/primaps/m-commandes-sombre.webp",
+    alt: "Primaps, commandes à emporter rangées par étape",
   },
 ];
 
@@ -139,7 +173,8 @@ export type ClipTemplate = {
 /** « Tester les templates » : la démo remplie de chaque template, affichée dans un MacBook et un iPhone. */
 // En local, la démo pointe vers l'aperçu Primaps du Mac (la page n'est pas encore en ligne) ;
 // le site en ligne pointe toujours vers primaps.fr.
-export const DEMO_BASE = `${process.env.NODE_ENV === "development" ? "http://192.168.1.23:4112" : "https://www.primaps.fr"}/preview-templates/demo`;
+/** En local : l'aperçu Primaps qui tourne sur la machine (port 3013) ; en ligne : primaps.fr. */
+export const DEMO_BASE = `${process.env.NEXT_PUBLIC_DEMO_PRIMAPS ?? (process.env.NODE_ENV === "development" ? "http://localhost:3013" : "https://www.primaps.fr")}/preview-templates/demo`;
 export type DemoMetier = { id: string; libelle: string; templates: [nom: string, style: string][] };
 // Même ordre que METIERS dans app/preview-templates/demo/page.tsx (Primaps) : l'index i y renvoie.
 export const DEMOS_METIERS: DemoMetier[] = [
@@ -147,68 +182,68 @@ export const DEMOS_METIERS: DemoMetier[] = [
     id: "restaurant",
     libelle: "Restaurant",
     templates: [
-      ["Restaurant 1", "Bodega andalouse"],
-      ["Restaurant 2", "Bistrot vitré sombre"],
-      ["Restaurant 3", "Bar à vins pierre et terracotta"],
-      ["Restaurant 4", "Bistrot parisien Didone"],
-      ["Restaurant 5", "Bistronomie laiton"],
-      ["Restaurant 6", "Méditerranéen sable et ocre"],
-      ["Restaurant 7", "Grill kraft et fumée"],
-      ["Restaurant 8", "Riad en arches"],
-      ["Restaurant 9", "Classique vert forêt et or"],
-      ["Bar 1", "Saloon whiskey"],
+      ["Casa Alma", "Bodega andalouse"],
+      ["Maison Verrière", "Bistrot vitré sombre"],
+      ["Pierre & Vigne", "Bar à vins pierre et terracotta"],
+      ["Le Petit Didot", "Bistrot parisien Didone"],
+      ["Orpaline", "Bistronomie laiton"],
+      ["Calanque", "Méditerranéen sable et ocre"],
+      ["Sarment", "Grill kraft et fumée"],
+      ["Riad Yasmine", "Riad en arches"],
+      ["Old Barrel", "Saloon whiskey"],
     ],
   },
   {
     id: "asiatique",
     libelle: "Asiatique",
     templates: [
-      ["Asiatique 1", "Izakaya laque et or"],
-      ["Asiatique 2", "Sushi bar en scène"],
-      ["Asiatique 3", "Izakaya de nuit, lanternes"],
-      ["Asiatique 4", "Table japonaise épurée"],
-      ["Asiatique 5", "Zen washi et vermillon"],
-      ["Asiatique 6", "Wok terracotta"],
+      ["Kaizen", "Sushi bar en scène"],
+      ["Chōchin", "Izakaya de nuit, lanternes"],
+      ["Hinoki", "Table japonaise épurée"],
+      ["Wok & Terre", "Wok terracotta"],
     ],
   },
   {
     id: "snack",
     libelle: "Snack, burger et pizza",
     templates: [
-      ["Snack 1", "Pop solaire"],
-      ["Snack 2", "Kebab charbon et laiton"],
-      ["Snack 3", "Kebab en arche"],
-      ["Snack 4", "Affiche street"],
-      ["Burger 1", "Diner juke-box"],
-      ["Burger 2", "Béton et affiches"],
-      ["Burger 3", "Steakhouse noir"],
-      ["Burger 4", "Comptoir pastel"],
-      ["Burger 7", "Smash pop turquoise"],
-      ["Pizzeria 2", "Feu de bois nocturne"],
+      ["Soleil Snack", "Pop solaire"],
+      ["Charbon", "Kebab charbon et laiton"],
+      ["L'Arche", "Kebab en arche"],
+      ["Street Döner", "Affiche street"],
+      ["Juke Burger", "Diner juke-box"],
+      ["Béton Burger", "Béton et affiches"],
+      ["Black Angus", "Steakhouse noir"],
+      ["Pastel Burger", "Comptoir pastel"],
+      ["Smash Club", "Smash pop turquoise"],
+      ["Forno Nero", "Feu de bois nocturne"],
     ],
   },
   {
     id: "boulangerie",
-    libelle: "Boulangerie, pâtisserie et café",
+    libelle: "Boulangerie et pâtisserie",
     templates: [
-      ["Boulangerie 1", "Boulangerie de quartier"],
-      ["Pâtisserie 1", "Pop gourmand"],
-      ["Coffee shop 1", "Coffee shop premium"],
+      ["manon", "Boulangerie de quartier"],
+      ["Le Fournil", "Fournil à l'ancienne"],
+      ["Sucre Pop", "Pop gourmand"],
+      ["Maison Praline", "Maison pâtissière"],
     ],
   },
   {
     id: "fleuriste",
     libelle: "Fleuriste",
     templates: [
-      ["Fleuriste 1", "Atelier crème et vert"],
-      ["Fleuriste 2", "Serre nocturne"],
-      ["Fleuriste 3", "Atelier botanique"],
+      ["Lierre & Lys", "Atelier crème et vert"],
+      ["Lierre & Lys", "Serre nocturne"],
+      ["Lierre & Lys", "Atelier botanique"],
     ],
   },
   {
     id: "decoration",
     libelle: "Décoration",
-    templates: [["Décoration 1", "Éditorial papier"]],
+    templates: [
+      ["Décoration 1", "Éditorial papier"],
+    ],
   },
 ];
 
@@ -545,45 +580,202 @@ export const TEMPLATES: Template[] = [
   },
 ];
 
-export const COMPETENCES = [
+/** « Du design à la production » : six domaines, chacun prouvé par des projets en ligne. */
+export type Competence = {
+  titre: string;
+  couleur: "violet" | "bleu" | "vert" | "rose" | "or" | "cyan" | "rouge";
+  icone: "design" | "front" | "back" | "ia" | "ecommerce" | "seo" | "ux" | "api" | "qualite" | "produit";
+  accroche: string;
+  preuves: { projet: string; texte: string }[];
+  outils: string[];
+};
+export const COMPETENCES: Competence[] = [
+  {
+    titre: "Design UI/UX",
+    couleur: "violet",
+    icone: "design",
+    accroche: "Je dessine avant de coder, et je valide sur le terrain.",
+    preuves: [
+      { projet: "Primaps", texte: "Dashboard complet en clair et sombre, du téléphone au grand écran, confronté à un panel de 50 restaurateurs." },
+      { projet: "Templates", texte: "Plus de 30 templates de sites, chacun avec sa direction artistique, ses composants et ses animations." },
+      { projet: "Figma", texte: "Maquettes, prototypes et design system en tokens, repris tels quels dans le code." },
+    ],
+    outils: ["Figma", "Design system", "Prototypage", "Recherche utilisateur", "Accessibilité"],
+  },
   {
     titre: "Front-end",
-    couleur: "violet",
-    items: [
-      "React, Next.js (App Router)",
-      "TypeScript",
-      "Tailwind CSS, animations (GSAP, Motion)",
-      "Accessibilité, performance, responsive",
-    ],
-  },
-  {
-    titre: "Back-end & données",
-    couleur: "vert",
-    items: [
-      "Supabase : Postgres, RLS, Realtime, fonctions",
-      "API REST, webhooks, Stripe",
-      "Imports et synchronisations d'API",
-      "Tests (Vitest, Playwright), CI, Vercel",
-    ],
-  },
-  {
-    titre: "IA & automatisation",
     couleur: "bleu",
-    items: [
-      "Agents IA avec Claude Code et MCP",
-      "Orchestration multi-agents",
-      "Génération et contrôle de contenu",
-      "Automatisations planifiées (cron, Actions)",
+    icone: "front",
+    accroche: "Des interfaces rapides, animées avec retenue, solides sur mobile.",
+    preuves: [
+      { projet: "Primaps", texte: "Éditeur de site visuel : on clique sur un élément pour le modifier, on change de template sans rien perdre." },
+      { projet: "Primaps", texte: "Application installable, commandes et réservations en temps réel, alerte sonore en cuisine." },
+      { projet: "Portfolio", texte: "Ce site : thème clair et sombre, démos et templates embarqués en direct dans les appareils." },
     ],
+    outils: ["React 19", "Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Motion"],
   },
   {
-    titre: "Design & e-commerce",
-    couleur: "rose",
-    items: [
-      "Design UI/UX, systèmes de composants",
-      "Templates de sites et maquettes",
-      "Shopify : thèmes Liquid sur mesure",
-      "SEO technique et local",
+    titre: "Back-end et données",
+    couleur: "vert",
+    icone: "back",
+    accroche: "Des données propres, isolées client par client et reliées entre elles.",
+    preuves: [
+      { projet: "Primaps", texte: "Base Postgres multi-établissements, chaque client isolé par Row Level Security, migrations versionnées." },
+      { projet: "Primaps", texte: "Moteur de réservation : plan de salle, placement automatique des tables, rappels planifiés." },
+      { projet: "Primaps", texte: "Abonnements et paiements Stripe, webhooks, e-mails transactionnels, cartes Google Wallet." },
     ],
+    outils: ["Supabase", "PostgreSQL", "API REST", "Stripe", "Webhooks", "pg_cron"],
+  },
+  {
+    titre: "IA et agents",
+    couleur: "rose",
+    icone: "ia",
+    accroche: "L'IA là où elle fait gagner du temps, toujours sous contrôle humain.",
+    preuves: [
+      { projet: "Agence IA", texte: "Une équipe d'agents IA : un agent par métier, un orchestrateur qui répartit les tâches et suit leur avancement." },
+      { projet: "Primaps", texte: "Réponses aux avis Google rédigées par Claude puis validées par le restaurateur ; carte importée depuis une photo." },
+      { projet: "Visuels", texte: "Images générées puis détourées avec Gemini et Canva, intégrées directement dans les templates." },
+    ],
+    outils: ["Claude API", "Claude Code", "MCP", "Gemini", "Prompt engineering"],
+  },
+  {
+    titre: "E-commerce",
+    couleur: "or",
+    icone: "ecommerce",
+    accroche: "Des catalogues de milliers de produits, tenus à jour sans ressaisie.",
+    preuves: [
+      { projet: "LumiNice", texte: "Boutique Shopify de 15 000 produits, stock et prix synchronisés chaque heure avec l'API du fournisseur." },
+      { projet: "Maison Ribier", texte: "Catalogue de lunettes de luxe repris marque par marque : 455 produits, plus de 4 400 photos posées." },
+      { projet: "Shopify", texte: "Thèmes Liquid sur mesure, filtres par univers, parcours d'achat testé jusqu'au paiement." },
+    ],
+    outils: ["Shopify", "Liquid", "API fournisseurs", "Traitement d'images", "GitHub Actions"],
+  },
+  {
+    titre: "SEO et mise en production",
+    couleur: "cyan",
+    icone: "seo",
+    accroche: "Être trouvé sur Google, et que tout tienne une fois en ligne.",
+    preuves: [
+      { projet: "Bistrot des Musées", texte: "Site et fiche Google suivis : deux fois plus d'apparitions sur Google, 2e sur Maps pour « bistrot Montpellier »." },
+      { projet: "LumiNice", texte: "14 900 redirections et données structurées pour garder le référencement de l'ancien site." },
+      { projet: "Primaps", texte: "Tests unitaires et de bout en bout, intégration continue, déploiement sur Vercel, erreurs suivies avec Sentry." },
+    ],
+    outils: ["SEO technique", "SEO local", "Vitest", "Playwright", "Vercel", "Sentry"],
   },
 ];
+
+/** Compétences mobilisées sur Primaps : ce qui a été construit, et avec quoi. */
+export const COMPETENCES_PRIMAPS: Competence[] = [
+  {
+    titre: "Recherche et UX",
+    couleur: "bleu",
+    icone: "ux",
+    accroche: "Partir de ce que vit un restaurateur pendant le service.",
+    preuves: [
+      { projet: "Terrain", texte: "Visites en restaurant et panel de 50 restaurateurs : 54 irritants relevés, traités un par un." },
+      { projet: "Mise en route", texte: "5 étapes : la fiche Google préremplit le site, la carte et les horaires." },
+      { projet: "Coup de feu", texte: "L'essentiel du service visible sans défilement, sur ordinateur comme sur tablette." },
+    ],
+    outils: ["Recherche terrain", "Tests utilisateurs", "Parcours", "Architecture de l'info"],
+  },
+  {
+    titre: "UI et design system",
+    couleur: "or",
+    icone: "design",
+    accroche: "Une interface cohérente sur dix rubriques, qui parle le langage du métier.",
+    preuves: [
+      { projet: "Design system", texte: "Composants partagés par les 10 rubriques, en thème clair et sombre." },
+      { projet: "Langage visuel", texte: "Tickets de caisse, ardoise, carte de fidélité, roue cadeau : des objets que le restaurateur connaît." },
+      { projet: "Responsive", texte: "Du téléphone de 375 px au grand écran, contrastes et cibles tactiles vérifiés." },
+    ],
+    outils: ["Figma", "Design tokens", "Dark mode", "Responsive", "WCAG"],
+  },
+  {
+    titre: "Front-end",
+    couleur: "vert",
+    icone: "front",
+    accroche: "Un éditeur de site aussi simple qu'un clic sur la page.",
+    preuves: [
+      { projet: "Éditeur", texte: "On modifie au clic sur la page, on change de template sans rien perdre." },
+      { projet: "Templates", texte: "Plus de 30 templates sur mesure, de la restauration au fleuriste, avec leurs animations." },
+      { projet: "Temps réel", texte: "Application installable, commandes en direct avec alerte sonore en cuisine." },
+    ],
+    outils: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion"],
+  },
+  {
+    titre: "Architecture et données",
+    couleur: "rouge",
+    icone: "back",
+    accroche: "Une seule source de vérité, isolée client par client.",
+    preuves: [
+      { projet: "Multi-établissements", texte: "Chaque client isolé par Row Level Security dans Postgres." },
+      { projet: "Données reliées", texte: "Un plat ou un horaire changé une fois l'est sur le site, en commande et au menu QR." },
+      { projet: "Réservations", texte: "Plan de salle à l'échelle, placement automatique des tables, rappels planifiés." },
+    ],
+    outils: ["Supabase", "PostgreSQL", "RLS", "pg_cron", "API REST"],
+  },
+  {
+    titre: "Intégrations",
+    couleur: "bleu",
+    icone: "api",
+    accroche: "Brancher Primaps sur les outils que le restaurant utilise déjà.",
+    preuves: [
+      { projet: "Google", texte: "Fiche, avis et statistiques synchronisés en OAuth avec Google Business Profile." },
+      { projet: "Paiements", texte: "Abonnements Stripe, e-mails transactionnels, cartes de fidélité Google Wallet." },
+      { projet: "Classement", texte: "Position sur Google Maps mesurée sur 49 points autour du restaurant, cartographiée." },
+    ],
+    outils: ["Google APIs", "OAuth 2.0", "Stripe", "Resend", "Mapbox"],
+  },
+  {
+    titre: "IA appliquée",
+    couleur: "or",
+    icone: "ia",
+    accroche: "L'IA fait le brouillon, le restaurateur garde la main.",
+    preuves: [
+      { projet: "Avis", texte: "Réponses rédigées par Claude, toujours relues et validées par le restaurateur." },
+      { projet: "Carte", texte: "Carte papier importée depuis une photo, fautes corrigées automatiquement." },
+      { projet: "Agence", texte: "Une équipe d'agents IA qui m'assiste au quotidien, présentée plus bas." },
+    ],
+    outils: ["Claude API", "Gemini", "Prompt engineering", "Humain dans la boucle"],
+  },
+  {
+    titre: "Qualité et production",
+    couleur: "vert",
+    icone: "qualite",
+    accroche: "Un outil de service ne doit jamais tomber pendant le coup de feu.",
+    preuves: [
+      { projet: "Tests", texte: "Unitaires et de bout en bout, contrôles visuels automatiques à chaque largeur d'écran." },
+      { projet: "Production", texte: "Erreurs suivies en direct, sauvegardes vérifiées, déploiement continu." },
+    ],
+    outils: ["Vitest", "Playwright", "Sentry", "GitHub Actions", "Vercel"],
+  },
+  {
+    titre: "Produit et business",
+    couleur: "rouge",
+    icone: "produit",
+    accroche: "Un produit vendu et utilisé, pas une maquette.",
+    preuves: [
+      { projet: "Offre", texte: "Tarification à 49 € et 99 € par mois, site de vente primaps.fr, démo en lecture seule." },
+      { projet: "Résultats", texte: "+100 % d'interactions Google en 3 mois au Bistrot des Musées." },
+    ],
+    outils: ["Product management", "Pricing", "SEO local", "Go-to-market"],
+  },
+];
+
+/** Démarche et résultats, chiffres réels. */
+export const DEMARCHE_PRIMAPS = {
+  chiffres: [
+    { valeur: "≈ 50", libelle: "restaurateurs en panel" },
+    { valeur: "54", libelle: "retours traités un par un" },
+    { valeur: "+100 %", libelle: "d'interactions sur la fiche du Bistrot des Musées en 3 mois" },
+    { valeur: "2e", libelle: "sur Google Maps pour « bistrot Montpellier »" },
+  ],
+  principes: [
+    "Partir du terrain : visites de restaurants et panel d'une cinquantaine de restaurateurs.",
+    "Garder le plus simple : une fonction utilisée par 1 % des gens n'a pas sa place.",
+    "Tout relier : la fiche Google remplit le site, la carte alimente le site et les commandes.",
+    "Un écran se comprend en plein service, un geste par action.",
+    "Un seul design system pour tout le produit, du téléphone au grand écran, en clair et en sombre.",
+    "Chaque retouche validée en capture à chaque largeur, tests Vitest et contrôles Playwright.",
+  ],
+};
