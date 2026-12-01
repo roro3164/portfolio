@@ -285,10 +285,34 @@ export default function Portfolio() {
               Les écrans de la démo, sur un restaurant fictif : le Bistrot
               Fernand. Ils suivent le thème de la page, clair ou sombre.
             </p>
+            {CANDIDATURE.demoPrimaps ? (
+              <a
+                href={CANDIDATURE.demoPrimaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary mt-7 !min-h-[52px] !px-6"
+              >
+                <PlayCircle className="h-5 w-5" aria-hidden="true" />
+                Tester Primaps
+              </a>
+            ) : null}
           </div>
           <div className="mt-6 lg:mt-0">
             <VisitePrimaps etapes={VISITE_PRIMAPS} />
           </div>
+          {CANDIDATURE.demoPrimaps ? (
+            <div className="mt-14 flex justify-center">
+              <a
+                href={CANDIDATURE.demoPrimaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary pf-faisceau !min-h-[56px] !px-7"
+              >
+                <PlayCircle className="h-5 w-5" aria-hidden="true" />
+                Tester Primaps
+              </a>
+            </div>
+          ) : null}
 
           <div className="reveal mt-16 grid items-center gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
             <div className="mx-auto w-[230px] lg:mx-0">

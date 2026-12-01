@@ -55,6 +55,8 @@ export const CONCEPT_PRIMAPS = [
 export const VISITE_PRIMAPS = [
   {
     id: "aujourdhui",
+    tel: "/portfolio/primaps/tel-aujourdhui.webp",
+    telSombre: "/portfolio/primaps/tel-aujourdhui-sombre.webp",
     numero: "01 · Aujourd'hui",
     titre: "Tout le service sur un seul écran",
     texte:
@@ -66,6 +68,8 @@ export const VISITE_PRIMAPS = [
   },
   {
     id: "visibilite",
+    tel: "/portfolio/primaps/tel-visibilite.webp",
+    telSombre: "/portfolio/primaps/tel-visibilite-sombre.webp",
     numero: "02 · Visibilité locale",
     titre: "Où le restaurant apparaît sur Google Maps, rue par rue",
     texte:
@@ -77,6 +81,8 @@ export const VISITE_PRIMAPS = [
   },
   {
     id: "avis",
+    tel: "/portfolio/primaps/tel-avis.webp",
+    telSombre: "/portfolio/primaps/tel-avis-sombre.webp",
     numero: "03 · Fiche Google et avis",
     titre: "Répondre à chaque avis, avec l'aide de l'IA",
     texte:
@@ -88,6 +94,8 @@ export const VISITE_PRIMAPS = [
   },
   {
     id: "carte",
+    tel: "/portfolio/primaps/tel-carte.webp",
+    telSombre: "/portfolio/primaps/tel-carte-sombre.webp",
     numero: "04 · Ma carte",
     titre: "Une seule carte, reprise partout",
     texte:
@@ -110,6 +118,8 @@ export const VISITE_PRIMAPS = [
   },
   {
     id: "reservations",
+    tel: "/portfolio/primaps/tel-reservations.webp",
+    telSombre: "/portfolio/primaps/tel-reservations-sombre.webp",
     numero: "06 · Réservations",
     titre: "Le service du soir, table par table",
     texte:
@@ -121,6 +131,8 @@ export const VISITE_PRIMAPS = [
   },
   {
     id: "commandes",
+    tel: "/portfolio/primaps/tel-commandes.webp",
+    telSombre: "/portfolio/primaps/tel-commandes-sombre.webp",
     numero: "07 · Click & collect",
     titre: "Les commandes à emporter, en colonnes",
     texte:

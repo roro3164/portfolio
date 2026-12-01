@@ -17,7 +17,37 @@ export type EtapeVisite = {
   srcSombre?: string;
   clip?: string;
   alt: string;
+  /** Même rubrique sur téléphone (390 × 844), clair puis sombre. Sans : le site du restaurant défile. */
+  tel?: string;
+  telSombre?: string;
 };
+
+/** Écran de l'iPhone : la rubrique de l'étape active, ou le site du restaurant qui défile. */
+function Telephone({ etapes, active }: { etapes: EtapeVisite[]; active: number }) {
+  return (
+    <div className="vp-tel-ecran">
+      {etapes.map((e, i) => (
+        <div key={e.id} className="vp-ecran" data-actif={i === active || undefined} aria-hidden={i !== active}>
+          {e.tel ? (
+            <>
+              <Image src={e.tel} alt={`${e.alt}, sur téléphone`} fill sizes="170px" className="theme-img-clair object-cover object-top" />
+              <Image src={e.telSombre ?? e.tel} alt={`${e.alt}, sur téléphone`} fill sizes="170px" className="theme-img-sombre object-cover object-top" />
+            </>
+          ) : (
+            <Image
+              src="/portfolio/primaps/m-site-mobile.webp"
+              alt="Le site du Bistrot Fernand sur téléphone, créé avec Primaps"
+              width={390}
+              height={3200}
+              sizes="170px"
+              className="vp-defile"
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** Écran du MacBook : toutes les captures empilées, seule l'active est visible (fondu). */
 function Ordinateur({ etapes, active }: { etapes: EtapeVisite[]; active: number }) {
@@ -96,16 +126,7 @@ export function VisitePrimaps({ etapes }: { etapes: EtapeVisite[] }) {
             <Ordinateur etapes={etapes} active={active} />
             <div className="vp-tel">
               <Iphone>
-                <div className="vp-tel-ecran">
-                  <Image
-                    src="/portfolio/primaps/m-site-mobile.webp"
-                    alt="Le site du Bistrot Fernand sur téléphone, créé avec Primaps"
-                    width={390}
-                    height={3200}
-                    sizes="170px"
-                    className="vp-defile"
-                  />
-                </div>
+                <Telephone etapes={etapes} active={active} />
               </Iphone>
             </div>
           </div>
