@@ -601,16 +601,17 @@ export const COMPETENCES = [
   },
 ];
 
-/** Les fonctions vues depuis le site de vente primaps.fr : maquettes détourées. */
-export const FONCTIONS_PRIMAPS = [
-  { titre: "Fiche Google gérée", texte: "Catégories, horaires, photos et un post par semaine, autour des mots-clés du quartier.", src: "/portfolio/primaps/fr/fiche.webp", largeur: 1144, hauteur: 1075, alt: "Fiche Google du Bistrot Fernand et son site sur téléphone" },
-  { titre: "Site relié à la fiche", texte: "Rapide, pensé pour le mobile, avec réservation et commande intégrées.", src: "/portfolio/primaps/fr/site.webp", largeur: 936, hauteur: 774, alt: "Site du Bistrot Fernand sur ordinateur et téléphone" },
-  { titre: "Position sur Google Maps", texte: "48 points de mesure autour du restaurant, score de visibilité et zones dans le top 3.", src: "/portfolio/primaps/fr/position.webp", largeur: 888, hauteur: 1053, alt: "Carte de visibilité locale avec le score du restaurant" },
-  { titre: "Avis sous 48 h", texte: "Réponses rédigées avec les mots-clés locaux, validées en un clic.", src: "/portfolio/primaps/fr/avis.webp", largeur: 1095, hauteur: 731, alt: "Nouvel avis cinq étoiles et réponse du propriétaire publiée" },
-  { titre: "Roue cadeau", texte: "Après le repas, le client tourne la roue ; son lot le fait revenir et un avis lui est proposé.", src: "/portfolio/primaps/fr/roue.webp", largeur: 721, hauteur: 1053, alt: "Roue cadeau sur téléphone" },
-  { titre: "Réservations sans commission", texte: "Plan de salle, créneaux, confirmations et rappels, 0 € par couvert.", src: "/portfolio/primaps/fr/reservations.webp", largeur: 1200, hauteur: 914, alt: "Plan de salle sur tablette et prise de réservation sur téléphone" },
-  { titre: "Carte de fidélité", texte: "Dans le téléphone du client, sans application, un tampon par passage.", src: "/portfolio/primaps/fr/fidelite.webp", largeur: 604, hauteur: 1129, alt: "Carte de fidélité sur téléphone avec son QR" },
-];
+/** Compétences mobilisées sur Primaps : ce qui a été fait, et avec quoi. */
+export const COMPETENCES_PRIMAPS = [
+  { icone: "ux", titre: "UX et recherche", fait: "Visites de restaurants, panel d'une cinquantaine de restaurateurs, 54 retours traités, parcours pensés pour le plein service.", outils: ["Recherche terrain", "Parcours", "Architecture de l'info", "Tests en situation"] },
+  { icone: "ui", titre: "UI et design system", fait: "Composants communs, deux styles de bouton, quatre couleurs de marque, mode sombre complet, du téléphone au grand écran.", outils: ["Figma", "Design system", "Mode sombre", "Responsive", "Accessibilité"] },
+  { icone: "front", titre: "Front-end", fait: "Tableau de bord, éditeur visuel de site, plus de 30 templates et leurs animations, tout en composants typés.", outils: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion"] },
+  { icone: "back", titre: "Back-end et données", fait: "Base multi-établissements avec règles d'accès par ligne, API des réservations, commandes, fidélité et liaisons site ↔ carte ↔ fiche.", outils: ["Supabase", "PostgreSQL", "RLS", "API Routes", "Cron"] },
+  { icone: "api", titre: "Intégrations", fait: "Fiche et avis Google, paiement en ligne, cartes de visibilité, e-mails transactionnels, carte de fidélité dans le téléphone.", outils: ["Google Business Profile", "Stripe", "Mapbox", "Resend", "Google Wallet"] },
+  { icone: "ia", titre: "IA appliquée", fait: "Réponses aux avis préparées puis validées, import de carte depuis une photo, correction des fautes, visuels générés.", outils: ["Claude", "Gemini", "Prompt design", "Validation humaine"] },
+  { icone: "qualite", titre: "Qualité", fait: "Tests unitaires, parcours vérifiés en navigateur et contrôles visuels automatiques à plusieurs largeurs avant chaque mise en ligne.", outils: ["Vitest", "Playwright", "Contrôles visuels", "Sentry"] },
+  { icone: "produit", titre: "Produit et mise en ligne", fait: "Offre et prix, site de vente primaps.fr, démo en lecture seule, déploiement continu et suivi en production.", outils: ["Vercel", "GitHub", "Offre SaaS", "Site de vente"] },
+] as const;
 
 /** Démarche et résultats, chiffres réels. */
 export const DEMARCHE_PRIMAPS = {

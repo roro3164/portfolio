@@ -18,6 +18,11 @@ import {
   Mail,
   MapPin,
   PlayCircle,
+  Users,
+  Palette,
+  Plug,
+  ShieldCheck,
+  Rocket,
 } from "lucide-react";
 import Link from "next/link";
 import { FondPortfolio } from "@/components/site/FondPortfolio";
@@ -36,12 +41,11 @@ import {
   COMPETENCES,
   DEMOS_METIERS,
   CONCEPT_PRIMAPS,
+  COMPETENCES_PRIMAPS,
   DEMARCHE_PRIMAPS,
-  FONCTIONS_PRIMAPS,
   PARCOURS,
   PRINCIPES_DESIGN,
   VISITE_PRIMAPS,
-  STACK_PRIMAPS,
   TEMPLATES,
 } from "@/content/portfolio";
 import { ETUDES } from "@/content/projets";
@@ -66,6 +70,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
   robots: { index: false, follow: false },
 };
+
+const ICONES_COMPETENCES_PRIMAPS = {
+  ux: Users,
+  ui: Palette,
+  front: Code2,
+  back: Database,
+  api: Plug,
+  ia: BrainCircuit,
+  qualite: ShieldCheck,
+  produit: Rocket,
+} as const;
 
 const ICONES_COMPETENCES = {
   "Front-end": Code2,
@@ -235,27 +250,6 @@ export default function Portfolio() {
             })}
           </ol>
 
-          {/* Les fonctions, telles que présentées sur primaps.fr */}
-          <div className="mt-24 max-w-2xl">
-            <p className="eyebrow">Le produit côté client</p>
-            <h3 className="h2 mt-4">Ce que Primaps fait pour un restaurant</h3>
-            <p className="lead mt-5">
-              Les maquettes du site de vente primaps.fr, que j&apos;ai aussi
-              conçu : une fonction, un visuel.
-            </p>
-          </div>
-          <ul className="pf-fonctions mt-12">
-            {FONCTIONS_PRIMAPS.map((f, i) => (
-              <li key={f.titre} className={`pf-fonction reveal ${i === 0 || i === 5 ? "is-large" : ""}`}>
-                <div className="pf-fonction-visuel">
-                  <Image src={f.src} alt={f.alt} width={f.largeur} height={f.hauteur} sizes="(min-width: 1024px) 520px, 90vw" className="h-auto max-h-full w-auto max-w-full" />
-                </div>
-                <h4 className="mt-6 text-[19px] font-semibold text-[var(--fort)]">{f.titre}</h4>
-                <p className="mt-2 text-[15.5px] leading-relaxed text-[var(--muted)]">{f.texte}</p>
-              </li>
-            ))}
-          </ul>
-
           <div className="mt-24 max-w-2xl">
             <p className="eyebrow">Le produit en vrai</p>
             <h3 className="h2 mt-4">Une visite, fonction par fonction</h3>
@@ -340,12 +334,35 @@ export default function Portfolio() {
             </ul>
           </div>
 
-          <div className="mt-16">
-            <h3 className="h3">Stack technique</h3>
-            <div className="mt-4">
-              <Pastilles items={STACK_PRIMAPS} />
-            </div>
+          {/* Les compétences mobilisées sur Primaps */}
+          <div className="mt-24 max-w-2xl">
+            <p className="eyebrow">Compétences mobilisées</p>
+            <h3 className="h2 mt-4">Ce que Primaps m&apos;a demandé</h3>
+            <p className="lead mt-5">
+              Un produit complet, seul, de la recherche terrain à la mise en
+              ligne. Chaque bloc dit ce que j&apos;ai fait concrètement.
+            </p>
           </div>
+          <ul className="boucle pf-competences mt-12">
+            {COMPETENCES_PRIMAPS.map((c) => {
+              const Icone = ICONES_COMPETENCES_PRIMAPS[c.icone];
+              return (
+                <li key={c.titre} className="boucle-carte pf-lueur reveal">
+                  <span className="pf-spot" aria-hidden="true" />
+                  <span className="boucle-icone">
+                    <Icone className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h4 className="mt-5 text-[19px] font-semibold text-[var(--fort)]">{c.titre}</h4>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">{c.fait}</p>
+                  <p className="pf-competences-outils mt-5">
+                    {c.outils.map((o) => (
+                      <span key={o}>{o}</span>
+                    ))}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
