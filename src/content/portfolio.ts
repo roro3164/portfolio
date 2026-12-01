@@ -562,8 +562,8 @@ export const TEMPLATES: Template[] = [
 /** « Du design à la production » : six domaines, chacun prouvé par des projets en ligne. */
 export type Competence = {
   titre: string;
-  couleur: "violet" | "bleu" | "vert" | "rose" | "or" | "cyan";
-  icone: "design" | "front" | "back" | "ia" | "ecommerce" | "seo";
+  couleur: "violet" | "bleu" | "vert" | "rose" | "or" | "cyan" | "rouge";
+  icone: "design" | "front" | "back" | "ia" | "ecommerce" | "seo" | "ux" | "api" | "qualite" | "produit";
   accroche: string;
   preuves: { projet: string; texte: string }[];
   outils: string[];
@@ -644,86 +644,102 @@ export const COMPETENCES: Competence[] = [
 ];
 
 /** Compétences mobilisées sur Primaps : ce qui a été construit, et avec quoi. */
-export const COMPETENCES_PRIMAPS = [
+export const COMPETENCES_PRIMAPS: Competence[] = [
   {
-    icone: "ux",
     titre: "Recherche et UX",
-    faits: [
-      "Visites en restaurant et panel de 50 restaurateurs : 54 irritants relevés, traités un par un.",
-      "Mise en route en 5 étapes : la fiche Google préremplit le site, la carte et les horaires.",
-      "Écrans pensés pour le coup de feu : l'essentiel du service visible sans défilement.",
+    couleur: "bleu",
+    icone: "ux",
+    accroche: "Partir de ce que vit un restaurateur pendant le service.",
+    preuves: [
+      { projet: "Terrain", texte: "Visites en restaurant et panel de 50 restaurateurs : 54 irritants relevés, traités un par un." },
+      { projet: "Mise en route", texte: "5 étapes : la fiche Google préremplit le site, la carte et les horaires." },
+      { projet: "Coup de feu", texte: "L'essentiel du service visible sans défilement, sur ordinateur comme sur tablette." },
     ],
     outils: ["Recherche terrain", "Tests utilisateurs", "Parcours", "Architecture de l'info"],
   },
   {
-    icone: "ui",
     titre: "UI et design system",
-    faits: [
-      "Design system maison partagé par les 10 rubriques, en thème clair et sombre.",
-      "Un langage visuel du métier : tickets de caisse, ardoise, carte de fidélité, roue cadeau.",
-      "Du téléphone de 375 px au grand écran, contrastes et cibles tactiles vérifiés.",
+    couleur: "or",
+    icone: "design",
+    accroche: "Une interface cohérente sur dix rubriques, qui parle le langage du métier.",
+    preuves: [
+      { projet: "Design system", texte: "Composants partagés par les 10 rubriques, en thème clair et sombre." },
+      { projet: "Langage visuel", texte: "Tickets de caisse, ardoise, carte de fidélité, roue cadeau : des objets que le restaurateur connaît." },
+      { projet: "Responsive", texte: "Du téléphone de 375 px au grand écran, contrastes et cibles tactiles vérifiés." },
     ],
     outils: ["Figma", "Design tokens", "Dark mode", "Responsive", "WCAG"],
   },
   {
-    icone: "front",
     titre: "Front-end",
-    faits: [
-      "Éditeur de site visuel : on modifie au clic sur la page, on change de template sans rien perdre.",
-      "Plus de 30 templates sur mesure, restauration, snack, boulangerie, fleuriste, avec leurs animations.",
-      "Application installable et commandes en temps réel, avec alerte sonore en cuisine.",
+    couleur: "vert",
+    icone: "front",
+    accroche: "Un éditeur de site aussi simple qu'un clic sur la page.",
+    preuves: [
+      { projet: "Éditeur", texte: "On modifie au clic sur la page, on change de template sans rien perdre." },
+      { projet: "Templates", texte: "Plus de 30 templates sur mesure, de la restauration au fleuriste, avec leurs animations." },
+      { projet: "Temps réel", texte: "Application installable, commandes en direct avec alerte sonore en cuisine." },
     ],
     outils: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion"],
   },
   {
-    icone: "back",
     titre: "Architecture et données",
-    faits: [
-      "SaaS multi-établissements, isolé client par client avec Row Level Security.",
-      "Données reliées : un plat ou un horaire changé une fois l'est sur le site, en commande et au menu QR.",
-      "Moteur de réservation : plan de salle à l'échelle, placement automatique des tables, rappels planifiés.",
+    couleur: "rouge",
+    icone: "back",
+    accroche: "Une seule source de vérité, isolée client par client.",
+    preuves: [
+      { projet: "Multi-établissements", texte: "Chaque client isolé par Row Level Security dans Postgres." },
+      { projet: "Données reliées", texte: "Un plat ou un horaire changé une fois l'est sur le site, en commande et au menu QR." },
+      { projet: "Réservations", texte: "Plan de salle à l'échelle, placement automatique des tables, rappels planifiés." },
     ],
     outils: ["Supabase", "PostgreSQL", "RLS", "pg_cron", "API REST"],
   },
   {
-    icone: "api",
     titre: "Intégrations",
-    faits: [
-      "Google Business Profile en OAuth : fiche, avis et statistiques synchronisés.",
-      "Abonnements et paiements Stripe, e-mails transactionnels, cartes Google Wallet.",
-      "Position sur Google Maps mesurée sur 49 points autour du restaurant, cartographiée.",
+    couleur: "bleu",
+    icone: "api",
+    accroche: "Brancher Primaps sur les outils que le restaurant utilise déjà.",
+    preuves: [
+      { projet: "Google", texte: "Fiche, avis et statistiques synchronisés en OAuth avec Google Business Profile." },
+      { projet: "Paiements", texte: "Abonnements Stripe, e-mails transactionnels, cartes de fidélité Google Wallet." },
+      { projet: "Classement", texte: "Position sur Google Maps mesurée sur 49 points autour du restaurant, cartographiée." },
     ],
     outils: ["Google APIs", "OAuth 2.0", "Stripe", "Resend", "Mapbox"],
   },
   {
-    icone: "ia",
     titre: "IA appliquée",
-    faits: [
-      "Réponses aux avis rédigées par Claude, toujours relues et validées par le restaurateur.",
-      "Carte papier importée depuis une photo, fautes corrigées automatiquement.",
-      "Une équipe d'agents IA qui m'assiste au quotidien, présentée plus bas.",
+    couleur: "or",
+    icone: "ia",
+    accroche: "L'IA fait le brouillon, le restaurateur garde la main.",
+    preuves: [
+      { projet: "Avis", texte: "Réponses rédigées par Claude, toujours relues et validées par le restaurateur." },
+      { projet: "Carte", texte: "Carte papier importée depuis une photo, fautes corrigées automatiquement." },
+      { projet: "Agence", texte: "Une équipe d'agents IA qui m'assiste au quotidien, présentée plus bas." },
     ],
     outils: ["Claude API", "Gemini", "Prompt engineering", "Humain dans la boucle"],
   },
   {
-    icone: "qualite",
     titre: "Qualité et production",
-    faits: [
-      "Tests unitaires et de bout en bout, contrôles visuels automatiques à chaque largeur d'écran.",
-      "Erreurs suivies en production, sauvegardes vérifiées, déploiement continu.",
+    couleur: "vert",
+    icone: "qualite",
+    accroche: "Un outil de service ne doit jamais tomber pendant le coup de feu.",
+    preuves: [
+      { projet: "Tests", texte: "Unitaires et de bout en bout, contrôles visuels automatiques à chaque largeur d'écran." },
+      { projet: "Production", texte: "Erreurs suivies en direct, sauvegardes vérifiées, déploiement continu." },
     ],
     outils: ["Vitest", "Playwright", "Sentry", "GitHub Actions", "Vercel"],
   },
   {
-    icone: "produit",
     titre: "Produit et business",
-    faits: [
-      "Offre et tarification (49 € et 99 € par mois), site de vente primaps.fr, démo en lecture seule.",
-      "En service chez de vrais restaurants : +100 % d'interactions Google en 3 mois au Bistrot des Musées.",
+    couleur: "rouge",
+    icone: "produit",
+    accroche: "Un produit vendu et utilisé, pas une maquette.",
+    preuves: [
+      { projet: "Offre", texte: "Tarification à 49 € et 99 € par mois, site de vente primaps.fr, démo en lecture seule." },
+      { projet: "Résultats", texte: "+100 % d'interactions Google en 3 mois au Bistrot des Musées." },
     ],
     outils: ["Product management", "Pricing", "SEO local", "Go-to-market"],
   },
-] as const;
+];
 
 /** Démarche et résultats, chiffres réels. */
 export const DEMARCHE_PRIMAPS = {

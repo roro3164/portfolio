@@ -2162,3 +2162,5 @@ a.tuile:hover {
 .pf-preuves { display: grid; gap: 14px; }
 .pf-preuves > li { display: grid; gap: 4px; padding-left: 14px; border-left: 2px solid rgba(var(--l1), 0.45); font-size: 14.5px; line-height: 1.5; color: var(--prose); }
 .pf-preuve-projet { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+[data-couleur="rouge"] { --l1: 234, 67, 53; --l2: 217, 48, 37; --l-clair: #ffd4d0; --accent: #f28b82; }
+:root[data-theme="clair"] [data-couleur="rouge"] { --accent: #c5221f; }

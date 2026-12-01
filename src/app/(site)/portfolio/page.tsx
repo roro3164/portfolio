@@ -19,7 +19,6 @@ import {
   MapPin,
   PlayCircle,
   Users,
-  Palette,
   Plug,
   ShieldCheck,
   Rocket,
@@ -40,6 +39,7 @@ import {
   CANDIDATURE,
   CARTES_FIDELITE,
   COMPETENCES,
+  type Competence,
   DEMOS_METIERS,
   CONCEPT_PRIMAPS,
   COMPETENCES_PRIMAPS,
@@ -72,17 +72,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const ICONES_COMPETENCES_PRIMAPS = {
-  ux: Users,
-  ui: Palette,
-  front: Code2,
-  back: Database,
-  api: Plug,
-  ia: BrainCircuit,
-  qualite: ShieldCheck,
-  produit: Rocket,
-} as const;
-
 const ICONES_COMPETENCES = {
   design: PenTool,
   front: Code2,
@@ -90,7 +79,43 @@ const ICONES_COMPETENCES = {
   ia: BrainCircuit,
   ecommerce: ShoppingBag,
   seo: Search,
+  ux: Users,
+  api: Plug,
+  qualite: ShieldCheck,
+  produit: Rocket,
 } as const;
+
+/** Carte d'un domaine de compétences : icône et titre, accroche, preuves étiquetées, outils. */
+function CarteCompetence({ c }: { c: Competence }) {
+  const Icone = ICONES_COMPETENCES[c.icone];
+  return (
+    <li data-couleur={c.couleur} className="reveal carte-laser lent pf-lueur relative flex flex-col p-6">
+      <span className="pf-spot" aria-hidden="true" />
+      <div className="flex items-center gap-3.5">
+        <span className="icone-service" aria-hidden="true">
+          <Icone className="h-[18px] w-[18px]" strokeWidth={2} />
+        </span>
+        <h3 className="text-[1.15rem] font-bold text-white">{c.titre}</h3>
+      </div>
+      <p className="mt-4 text-[15.5px] font-medium leading-snug text-[var(--fort)]">{c.accroche}</p>
+      <ul className="pf-preuves mt-5">
+        {c.preuves.map((p) => (
+          <li key={p.texte}>
+            <span className="pf-preuve-projet">{p.projet}</span>
+            <span>{p.texte}</span>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+        {c.outils.map((o) => (
+          <li key={o} className="chip-teinte" data-couleur={c.couleur}>
+            {o}
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
 
 // Les 4 couleurs des cartes 01-04 (violet, vert, bleu, rose), puis or et cyan.
 const TEINTES = ["violet", "vert", "bleu", "rose", "or", "cyan"];
@@ -198,7 +223,7 @@ export default function Portfolio() {
         <div className="wrap">
           <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <p className="eyebrow">Projet phare · SaaS</p>
+              <p className="eyebrow">SaaS</p>
               <h2 id="primaps-titre" className="h2 mt-4">
                 <LogoPrimaps /> : le logiciel tout-en-un des restaurants
               </h2>
@@ -346,29 +371,10 @@ export default function Portfolio() {
               production : ce que j&apos;ai construit, et avec quels outils.
             </p>
           </div>
-          <ul className="boucle pf-competences mt-12">
-            {COMPETENCES_PRIMAPS.map((c) => {
-              const Icone = ICONES_COMPETENCES_PRIMAPS[c.icone];
-              return (
-                <li key={c.titre} className="boucle-carte pf-lueur reveal">
-                  <span className="pf-spot" aria-hidden="true" />
-                  <span className="boucle-icone">
-                    <Icone className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h4 className="mt-5 text-[19px] font-semibold text-[var(--fort)]">{c.titre}</h4>
-                  <ul className="pf-competences-faits mt-4">
-                    {c.faits.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                  <p className="pf-competences-outils mt-5">
-                    {c.outils.map((o) => (
-                      <span key={o}>{o}</span>
-                    ))}
-                  </p>
-                </li>
-              );
-            })}
+          <ul className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {COMPETENCES_PRIMAPS.map((c) => (
+              <CarteCompetence key={c.titre} c={c} />
+            ))}
           </ul>
         </div>
       </section>
@@ -628,37 +634,10 @@ export default function Portfolio() {
           <p className="lead mt-5 max-w-2xl">
             Six domaines que je pratique au quotidien, chacun prouvé par un projet en ligne.
           </p>
-          <ul className="pf-domaines mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {COMPETENCES.map((c) => {
-              const Icone = ICONES_COMPETENCES[c.icone];
-              return (
-                <li key={c.titre} data-couleur={c.couleur} className="reveal carte-laser lent pf-lueur relative flex flex-col p-6">
-                  <span className="pf-spot" aria-hidden="true" />
-                  <div className="flex items-center gap-3.5">
-                    <span className="icone-service" aria-hidden="true">
-                      <Icone className="h-[18px] w-[18px]" strokeWidth={2} />
-                    </span>
-                    <h3 className="text-[1.15rem] font-bold text-white">{c.titre}</h3>
-                  </div>
-                  <p className="mt-4 text-[15.5px] font-medium leading-snug text-[var(--fort)]">{c.accroche}</p>
-                  <ul className="pf-preuves mt-5">
-                    {c.preuves.map((p) => (
-                      <li key={p.texte}>
-                        <span className="pf-preuve-projet">{p.projet}</span>
-                        <span>{p.texte}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className="mt-auto flex flex-wrap gap-2 pt-6">
-                    {c.outils.map((o) => (
-                      <li key={o} className="chip-teinte" data-couleur={c.couleur}>
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              );
-            })}
+          <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {COMPETENCES.map((c) => (
+              <CarteCompetence key={c.titre} c={c} />
+            ))}
           </ul>
         </div>
       </section>
