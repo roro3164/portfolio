@@ -99,7 +99,7 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </button>
         <div className="vt-nom" aria-live="polite">
-          <b key={nom}>{nom}</b>
+          <b key={`${m}-${i}`}>{nom}</b>
           <span>{style}</span>
         </div>
         <div className="vt-compte">
@@ -107,11 +107,11 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
             {String(i + 1).padStart(2, "0")} <i>/ {String(n).padStart(2, "0")}</i>
           </span>
           <div className="vt-points">
-            {metier.templates.map(([t], k) => (
+            {metier.templates.map(([t, st], k) => (
               <button
-                key={t}
+                key={k}
                 type="button"
-                aria-label={t}
+                aria-label={`${t}, ${st}`}
                 aria-current={k === i || undefined}
                 onClick={() => setI(k)}
               />

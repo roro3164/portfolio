@@ -22,6 +22,11 @@ import {
   Blocks,
   Waves,
   MousePointerClick,
+  Users,
+  Plug,
+  ShieldCheck,
+  Rocket,
+  ShoppingBag,
 } from "lucide-react";
 import Link from "next/link";
 import { FondPortfolio } from "@/components/site/FondPortfolio";
@@ -38,12 +43,14 @@ import {
   CANDIDATURE,
   CARTES_FIDELITE,
   COMPETENCES,
+  type Competence,
   DEMOS_METIERS,
   CONCEPT_PRIMAPS,
+  COMPETENCES_PRIMAPS,
+  DEMARCHE_PRIMAPS,
   PARCOURS,
   PRINCIPES_DESIGN,
   VISITE_PRIMAPS,
-  STACK_PRIMAPS,
   TEMPLATES,
 } from "@/content/portfolio";
 import { ETUDES } from "@/content/projets";
@@ -77,11 +84,49 @@ export const metadata: Metadata = {
 };
 
 const ICONES_COMPETENCES = {
-  "Front-end": Code2,
-  "Back-end & données": Database,
-  "IA & automatisation": BrainCircuit,
-  "Design & e-commerce": PenTool,
+  design: PenTool,
+  front: Code2,
+  back: Database,
+  ia: BrainCircuit,
+  ecommerce: ShoppingBag,
+  seo: Search,
+  ux: Users,
+  api: Plug,
+  qualite: ShieldCheck,
+  produit: Rocket,
 } as const;
+
+/** Carte d'un domaine de compétences : icône et titre, accroche, preuves étiquetées, outils. */
+function CarteCompetence({ c }: { c: Competence }) {
+  const Icone = ICONES_COMPETENCES[c.icone];
+  return (
+    <li data-couleur={c.couleur} className="reveal carte-laser lent pf-lueur relative flex flex-col p-6">
+      <span className="pf-spot" aria-hidden="true" />
+      <div className="flex items-center gap-3.5">
+        <span className="icone-service" aria-hidden="true">
+          <Icone className="h-[18px] w-[18px]" strokeWidth={2} />
+        </span>
+        <h3 className="text-[1.15rem] font-bold text-white">{c.titre}</h3>
+      </div>
+      <p className="mt-4 text-[15.5px] font-medium leading-snug text-[var(--fort)]">{c.accroche}</p>
+      <ul className="pf-preuves mt-5">
+        {c.preuves.map((p) => (
+          <li key={p.texte}>
+            <span className="pf-preuve-projet">{p.projet}</span>
+            <span>{p.texte}</span>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+        {c.outils.map((o) => (
+          <li key={o} className="chip-teinte" data-couleur={c.couleur}>
+            {o}
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
 
 // Les 4 couleurs des cartes 01-04 (violet, vert, bleu, rose), puis or et cyan.
 /** Les 4 couleurs Primaps. */
@@ -190,7 +235,7 @@ export default function Portfolio() {
         <div className="wrap">
           <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <p className="eyebrow">Projet phare · SaaS</p>
+              <p className="eyebrow">SaaS</p>
               <h2 id="primaps-titre" className="h2 mt-4">
                 <LogoPrimaps /> : le logiciel tout-en-un des restaurants
               </h2>
@@ -249,13 +294,37 @@ export default function Portfolio() {
             <p className="eyebrow">Le produit en vrai</p>
             <h3 className="h2 mt-4">Une visite, fonction par fonction</h3>
             <p className="lead mt-5">
-              Les écrans de la démo, sur un restaurant fictif : Le Petit
-              Kreuzberg.
+              Les écrans de la démo, sur un restaurant fictif : le Bistrot
+              Fernand. Ils suivent le thème de la page, clair ou sombre.
             </p>
+            {CANDIDATURE.demoPrimaps ? (
+              <a
+                href={CANDIDATURE.demoPrimaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary mt-7 !min-h-[52px] !px-6"
+              >
+                <PlayCircle className="h-5 w-5" aria-hidden="true" />
+                Tester Primaps
+              </a>
+            ) : null}
           </div>
           <div className="mt-6 lg:mt-0">
             <VisitePrimaps etapes={VISITE_PRIMAPS} />
           </div>
+          {CANDIDATURE.demoPrimaps ? (
+            <div className="mt-14 flex justify-center">
+              <a
+                href={CANDIDATURE.demoPrimaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary pf-faisceau !min-h-[56px] !px-7"
+              >
+                <PlayCircle className="h-5 w-5" aria-hidden="true" />
+                Tester Primaps
+              </a>
+            </div>
+          ) : null}
 
           <div className="reveal mt-16 grid items-center gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
             <div className="mx-auto w-[230px] lg:mx-0">
@@ -269,7 +338,7 @@ export default function Portfolio() {
               </Iphone>
             </div>
             <div>
-              <p className="vp-numero">06 · Roulette et fidélité</p>
+              <p className="vp-numero">08 · Roulette et fidélité</p>
               <h3 className="h3 mt-3">Faire revenir les clients</h3>
               <p className="mt-3 max-w-xl text-[16.5px] leading-relaxed text-[var(--muted)]">
                 Le client scanne le QR du comptoir, tourne la roue et gagne un
@@ -305,12 +374,44 @@ export default function Portfolio() {
             </div>
           </div>
 
-          <div className="mt-16">
-            <h3 className="h3">Stack technique</h3>
-            <div className="mt-4">
-              <Pastilles items={STACK_PRIMAPS} />
+          {/* Démarche et résultats */}
+          <div className="mt-24 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <p className="eyebrow">Ma démarche</p>
+              <h3 className="h2 mt-4">Du terrain à l&apos;écran</h3>
+              <dl className="pf-chiffres mt-10">
+                {DEMARCHE_PRIMAPS.chiffres.map((c) => (
+                  <div key={c.libelle}>
+                    <dt className="text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-none tracking-tight text-[var(--fort)]">{c.valeur}</dt>
+                    <dd className="mt-2 text-[14.5px] leading-snug text-[var(--muted)]">{c.libelle}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
+            <ul className="space-y-5 lg:pt-12">
+              {DEMARCHE_PRIMAPS.principes.map((p) => (
+                <li key={p} className="flex gap-4 text-[16.5px] leading-relaxed text-[var(--prose)]">
+                  <Coche />
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
+
+          {/* Les compétences mobilisées sur Primaps */}
+          <div className="mt-24 max-w-2xl">
+            <p className="eyebrow">Compétences mobilisées</p>
+            <h3 className="h2 mt-4">Ce que Primaps m&apos;a demandé</h3>
+            <p className="lead mt-5">
+              Un produit complet, mené seul de la recherche terrain à la
+              production : ce que j&apos;ai construit, et avec quels outils.
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {COMPETENCES_PRIMAPS.map((c) => (
+              <CarteCompetence key={c.titre} c={c} />
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -579,28 +680,14 @@ export default function Portfolio() {
           <h2 id="competences-titre" className="h2 mt-4">
             Du design à la production
           </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {COMPETENCES.map((c) => {
-              const Icone = ICONES_COMPETENCES[c.titre as keyof typeof ICONES_COMPETENCES] ?? Code2;
-              return (
-                <div key={c.titre} data-couleur={c.couleur} className="reveal carte-laser lent pf-lueur relative p-6">
-                  <span className="pf-spot" aria-hidden="true" />
-                  <span className="icone-service" aria-hidden="true">
-                    <Icone className="h-[18px] w-[18px]" strokeWidth={2} />
-                  </span>
-                  <h3 className="mt-5 text-[1.15rem] font-bold text-white">{c.titre}</h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {c.items.map((it) => (
-                      <li key={it} className="flex gap-2.5 text-[15px] leading-relaxed text-[var(--muted)]">
-                        <Coche />
-                        <span>{it}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+          <p className="lead mt-5 max-w-2xl">
+            Six domaines que je pratique au quotidien, chacun prouvé par un projet en ligne.
+          </p>
+          <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {COMPETENCES.map((c) => (
+              <CarteCompetence key={c.titre} c={c} />
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -13,11 +13,41 @@ export type EtapeVisite = {
   points: string[];
   /** Écran 1440 × 900 (ou affiche du clip). */
   src: string;
+  /** Version sombre de l'écran : montrée quand la page est en sombre (`src` en clair). */
+  srcSombre?: string;
   clip?: string;
   alt: string;
-  /** Écran téléphone 390 × 844 de la même fonction ; sans lui, le site mobile défile. */
-  mobile?: string;
+  /** Même rubrique sur téléphone (390 × 844), clair puis sombre. Sans : le site du restaurant défile. */
+  tel?: string;
+  telSombre?: string;
 };
+
+/** Écran de l'iPhone : la rubrique de l'étape active, ou le site du restaurant qui défile. */
+function Telephone({ etapes, active }: { etapes: EtapeVisite[]; active: number }) {
+  return (
+    <div className="vp-tel-ecran">
+      {etapes.map((e, i) => (
+        <div key={e.id} className="vp-ecran" data-actif={i === active || undefined} aria-hidden={i !== active}>
+          {e.tel ? (
+            <>
+              <Image src={e.tel} alt={`${e.alt}, sur téléphone`} fill sizes="170px" className="theme-img-clair object-cover object-top" />
+              <Image src={e.telSombre ?? e.tel} alt={`${e.alt}, sur téléphone`} fill sizes="170px" className="theme-img-sombre object-cover object-top" />
+            </>
+          ) : (
+            <Image
+              src="/portfolio/primaps/m-site-mobile.webp"
+              alt="Le site du Bistrot Fernand sur téléphone, créé avec Primaps"
+              width={390}
+              height={3200}
+              sizes="170px"
+              className="vp-defile"
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** Écran du MacBook : toutes les captures empilées, seule l'active est visible (fondu). */
 function Ordinateur({ etapes, active }: { etapes: EtapeVisite[]; active: number }) {
@@ -30,7 +60,10 @@ function Ordinateur({ etapes, active }: { etapes: EtapeVisite[]; active: number 
             {e.clip ? (
               <Clip src={e.clip} poster={e.src} label={e.alt} className="h-full object-cover object-top" />
             ) : (
-              <Image src={e.src} alt={e.alt} fill sizes="(min-width: 1024px) 580px, 74vw" className="object-cover object-top" />
+              <>
+                <Image src={e.src} alt={e.alt} fill sizes="(min-width: 1024px) 580px, 74vw" className={`object-cover object-top ${e.srcSombre ? "theme-img-clair" : ""}`} />
+                {e.srcSombre ? <Image src={e.srcSombre} alt={e.alt} fill sizes="(min-width: 1024px) 580px, 74vw" className="theme-img-sombre object-cover object-top" /> : null}
+              </>
             )}
           </div>
         ))}
@@ -93,24 +126,7 @@ export function VisitePrimaps({ etapes }: { etapes: EtapeVisite[] }) {
             <Ordinateur etapes={etapes} active={active} />
             <div className="vp-tel">
               <Iphone>
-                <div className="vp-tel-ecran">
-                  {etapes.map((e, i) => (
-                    <div key={e.id} className="vp-ecran" data-actif={i === active || undefined} aria-hidden={i !== active}>
-                      {e.mobile ? (
-                        <Image src={e.mobile} alt={`${e.alt}, sur téléphone`} width={780} height={1688} sizes="170px" className="h-auto w-full" />
-                      ) : (
-                        <Image
-                          src="/portfolio/primaps/m-site-mobile.webp"
-                          alt="Le site du Petit Kreuzberg sur téléphone, créé avec Primaps"
-                          width={390}
-                          height={3200}
-                          sizes="170px"
-                          className="vp-defile"
-                        />
-                      )}
-                    </div>
-                  ))}
-                </div>
+                <Telephone etapes={etapes} active={active} />
               </Iphone>
             </div>
           </div>
