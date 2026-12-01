@@ -160,7 +160,8 @@ export type ClipTemplate = {
 /** « Tester les templates » : la démo remplie de chaque template, affichée dans un MacBook et un iPhone. */
 // En local, la démo pointe vers l'aperçu Primaps du Mac (la page n'est pas encore en ligne) ;
 // le site en ligne pointe toujours vers primaps.fr.
-export const DEMO_BASE = `${process.env.NODE_ENV === "development" ? "http://192.168.1.23:4112" : "https://www.primaps.fr"}/preview-templates/demo`;
+/** En local : l'aperçu Primaps qui tourne sur la machine (port 3013) ; en ligne : primaps.fr. */
+export const DEMO_BASE = `${process.env.NEXT_PUBLIC_DEMO_PRIMAPS ?? (process.env.NODE_ENV === "development" ? "http://localhost:3013" : "https://www.primaps.fr")}/preview-templates/demo`;
 export type DemoMetier = { id: string; libelle: string; templates: [nom: string, style: string][] };
 // Même ordre que METIERS dans app/preview-templates/demo/page.tsx (Primaps) : l'index i y renvoie.
 export const DEMOS_METIERS: DemoMetier[] = [
@@ -601,16 +602,86 @@ export const COMPETENCES = [
   },
 ];
 
-/** Compétences mobilisées sur Primaps : ce qui a été fait, et avec quoi. */
+/** Compétences mobilisées sur Primaps : ce qui a été construit, et avec quoi. */
 export const COMPETENCES_PRIMAPS = [
-  { icone: "ux", titre: "UX et recherche", fait: "Visites de restaurants, panel d'une cinquantaine de restaurateurs, 54 retours traités, parcours pensés pour le plein service.", outils: ["Recherche terrain", "Parcours", "Architecture de l'info", "Tests en situation"] },
-  { icone: "ui", titre: "UI et design system", fait: "Composants communs, deux styles de bouton, quatre couleurs de marque, mode sombre complet, du téléphone au grand écran.", outils: ["Figma", "Design system", "Mode sombre", "Responsive", "Accessibilité"] },
-  { icone: "front", titre: "Front-end", fait: "Tableau de bord, éditeur visuel de site, plus de 30 templates et leurs animations, tout en composants typés.", outils: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion"] },
-  { icone: "back", titre: "Back-end et données", fait: "Base multi-établissements avec règles d'accès par ligne, API des réservations, commandes, fidélité et liaisons site ↔ carte ↔ fiche.", outils: ["Supabase", "PostgreSQL", "RLS", "API Routes", "Cron"] },
-  { icone: "api", titre: "Intégrations", fait: "Fiche et avis Google, paiement en ligne, cartes de visibilité, e-mails transactionnels, carte de fidélité dans le téléphone.", outils: ["Google Business Profile", "Stripe", "Mapbox", "Resend", "Google Wallet"] },
-  { icone: "ia", titre: "IA appliquée", fait: "Réponses aux avis préparées puis validées, import de carte depuis une photo, correction des fautes, visuels générés.", outils: ["Claude", "Gemini", "Prompt design", "Validation humaine"] },
-  { icone: "qualite", titre: "Qualité", fait: "Tests unitaires, parcours vérifiés en navigateur et contrôles visuels automatiques à plusieurs largeurs avant chaque mise en ligne.", outils: ["Vitest", "Playwright", "Contrôles visuels", "Sentry"] },
-  { icone: "produit", titre: "Produit et mise en ligne", fait: "Offre et prix, site de vente primaps.fr, démo en lecture seule, déploiement continu et suivi en production.", outils: ["Vercel", "GitHub", "Offre SaaS", "Site de vente"] },
+  {
+    icone: "ux",
+    titre: "Recherche et UX",
+    faits: [
+      "Visites en restaurant et panel de 50 restaurateurs : 54 irritants relevés, traités un par un.",
+      "Mise en route en 5 étapes : la fiche Google préremplit le site, la carte et les horaires.",
+      "Écrans pensés pour le coup de feu : l'essentiel du service visible sans défilement.",
+    ],
+    outils: ["Recherche terrain", "Tests utilisateurs", "Parcours", "Architecture de l'info"],
+  },
+  {
+    icone: "ui",
+    titre: "UI et design system",
+    faits: [
+      "Design system maison partagé par les 10 rubriques, en thème clair et sombre.",
+      "Un langage visuel du métier : tickets de caisse, ardoise, carte de fidélité, roue cadeau.",
+      "Du téléphone de 375 px au grand écran, contrastes et cibles tactiles vérifiés.",
+    ],
+    outils: ["Figma", "Design tokens", "Dark mode", "Responsive", "WCAG"],
+  },
+  {
+    icone: "front",
+    titre: "Front-end",
+    faits: [
+      "Éditeur de site visuel : on modifie au clic sur la page, on change de template sans rien perdre.",
+      "Plus de 30 templates sur mesure, restauration, snack, boulangerie, fleuriste, avec leurs animations.",
+      "Application installable et commandes en temps réel, avec alerte sonore en cuisine.",
+    ],
+    outils: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion"],
+  },
+  {
+    icone: "back",
+    titre: "Architecture et données",
+    faits: [
+      "SaaS multi-établissements, isolé client par client avec Row Level Security.",
+      "Données reliées : un plat ou un horaire changé une fois l'est sur le site, en commande et au menu QR.",
+      "Moteur de réservation : plan de salle à l'échelle, placement automatique des tables, rappels planifiés.",
+    ],
+    outils: ["Supabase", "PostgreSQL", "RLS", "pg_cron", "API REST"],
+  },
+  {
+    icone: "api",
+    titre: "Intégrations",
+    faits: [
+      "Google Business Profile en OAuth : fiche, avis et statistiques synchronisés.",
+      "Abonnements et paiements Stripe, e-mails transactionnels, cartes Google Wallet.",
+      "Position sur Google Maps mesurée sur 49 points autour du restaurant, cartographiée.",
+    ],
+    outils: ["Google APIs", "OAuth 2.0", "Stripe", "Resend", "Mapbox"],
+  },
+  {
+    icone: "ia",
+    titre: "IA appliquée",
+    faits: [
+      "Réponses aux avis rédigées par Claude, toujours relues et validées par le restaurateur.",
+      "Carte papier importée depuis une photo, fautes corrigées automatiquement.",
+      "Une équipe d'agents IA qui m'assiste au quotidien, présentée plus bas.",
+    ],
+    outils: ["Claude API", "Gemini", "Prompt engineering", "Humain dans la boucle"],
+  },
+  {
+    icone: "qualite",
+    titre: "Qualité et production",
+    faits: [
+      "Tests unitaires et de bout en bout, contrôles visuels automatiques à chaque largeur d'écran.",
+      "Erreurs suivies en production, sauvegardes vérifiées, déploiement continu.",
+    ],
+    outils: ["Vitest", "Playwright", "Sentry", "GitHub Actions", "Vercel"],
+  },
+  {
+    icone: "produit",
+    titre: "Produit et business",
+    faits: [
+      "Offre et tarification (49 € et 99 € par mois), site de vente primaps.fr, démo en lecture seule.",
+      "En service chez de vrais restaurants : +100 % d'interactions Google en 3 mois au Bistrot des Musées.",
+    ],
+    outils: ["Product management", "Pricing", "SEO local", "Go-to-market"],
+  },
 ] as const;
 
 /** Démarche et résultats, chiffres réels. */
@@ -625,8 +696,8 @@ export const DEMARCHE_PRIMAPS = {
     "Partir du terrain : visites de restaurants et panel d'une cinquantaine de restaurateurs.",
     "Garder le plus simple : une fonction utilisée par 1 % des gens n'a pas sa place.",
     "Tout relier : la fiche Google remplit le site, la carte alimente le site et les commandes.",
-    "Un écran se comprend en plein service : un seul niveau d'en-tête, deux styles de bouton.",
-    "Des composants communs partout, un mode sombre complet, du téléphone au grand écran.",
+    "Un écran se comprend en plein service, un geste par action.",
+    "Un seul design system pour tout le produit, du téléphone au grand écran, en clair et en sombre.",
     "Chaque retouche validée en capture à chaque largeur, tests Vitest et contrôles Playwright.",
   ],
 };

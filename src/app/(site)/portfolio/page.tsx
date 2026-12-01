@@ -339,8 +339,8 @@ export default function Portfolio() {
             <p className="eyebrow">Compétences mobilisées</p>
             <h3 className="h2 mt-4">Ce que Primaps m&apos;a demandé</h3>
             <p className="lead mt-5">
-              Un produit complet, seul, de la recherche terrain à la mise en
-              ligne. Chaque bloc dit ce que j&apos;ai fait concrètement.
+              Un produit complet, mené seul de la recherche terrain à la
+              production : ce que j&apos;ai construit, et avec quels outils.
             </p>
           </div>
           <ul className="boucle pf-competences mt-12">
@@ -353,7 +353,11 @@ export default function Portfolio() {
                     <Icone className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h4 className="mt-5 text-[19px] font-semibold text-[var(--fort)]">{c.titre}</h4>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">{c.fait}</p>
+                  <ul className="pf-competences-faits mt-4">
+                    {c.faits.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
                   <p className="pf-competences-outils mt-5">
                     {c.outils.map((o) => (
                       <span key={o}>{o}</span>
