@@ -5,8 +5,8 @@ import {
   SectionContact,
   SectionHero,
   SectionParcours,
+  SectionAutresProjets,
   SectionPrimaps,
-  SectionProjets,
   SectionTemplates,
 } from "@/components/portfolio/sections";
 
@@ -29,7 +29,7 @@ export default function Portfolio() {
       <SectionCompetences />
       <SectionPrimaps />
       <SectionTemplates />
-      <SectionProjets seulement={["agence", "projets-clients"]} titre="Autres projets" />
+      <SectionAutresProjets />
       <SectionContact />
     </div>
   );

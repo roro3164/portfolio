@@ -17,10 +17,6 @@ import {
   Mail,
   MapPin,
   PlayCircle,
-  Palette,
-  Blocks,
-  Waves,
-  MousePointerClick,
   Users,
   Plug,
   ShieldCheck,
@@ -58,13 +54,6 @@ import { SITE } from "@/lib/site";
 /** Une capture pas encore livrée est masquée plutôt qu'affichée cassée. */
 const existe = (src: string) =>
   fs.existsSync(path.join(process.cwd(), "public", src));
-
-const ICONES_PRINCIPES = {
-  identite: Palette,
-  systeme: Blocks,
-  mouvement: Waves,
-  edition: MousePointerClick,
-};
 
 const ICONES_CONCEPT = {
   trouve: Search,
@@ -470,14 +459,8 @@ export function SectionTemplates({ page = false }: { page?: boolean }) {
               communs : chaque texte et chaque photo se modifie au clic.
             </p>
           </div>
-          <div className="wrap mt-20">
-            <div className="max-w-2xl">
-              <p className="eyebrow">Les templates, un par un</p>
-              <h2 className="h2 mt-4">Dix directions artistiques</h2>
-            </div>
-            <div className="mt-6 lg:mt-0">
-              <VisitePrimaps etapes={VISITE_TEMPLATES} />
-            </div>
+          <div className="wrap mt-12">
+            <VisitePrimaps etapes={VISITE_TEMPLATES} />
           </div>
           <div className="wrap">
             <div className="reveal card pf-verre pf-lueur relative mt-14 overflow-hidden !p-5 sm:!p-8 lg:!p-10">
@@ -501,28 +484,19 @@ export function SectionTemplates({ page = false }: { page?: boolean }) {
             </div>
           </div>
           <div className="wrap">
-            <p className="eyebrow mt-16">Ma méthode de design</p>
-            <ol className="boucle boucle-design mt-6">
-              {PRINCIPES_DESIGN.map((p, i) => {
-                const Icone = ICONES_PRINCIPES[p.icone];
-                return (
-                  <li key={p.titre} className="boucle-carte pf-lueur reveal">
-                    <span className="pf-spot" aria-hidden="true" />
-                    <span className="boucle-num">0{i + 1}</span>
-                    <span className="boucle-icone">
-                      <Icone className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-5 text-[19px] font-semibold text-[var(--fort)]">{p.titre}</h3>
+            <div className="reveal card pf-verre pf-lueur relative mt-16 overflow-hidden !p-6 sm:!p-8">
+              <span className="pf-spot" aria-hidden="true" />
+              <p className="eyebrow">Ma méthode de design</p>
+              <ol className="mt-6 grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+                {PRINCIPES_DESIGN.map((p, i) => (
+                  <li key={p.titre}>
+                    <p className="font-mono text-[12.5px] text-[var(--accent)]">{String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-2 text-[17px] font-semibold leading-snug text-[var(--fort)]">{p.titre}</h3>
                     <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--muted)]">{p.texte}</p>
-                    <ul className="mt-4">
-                      {p.points.map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                    </ul>
                   </li>
-                );
-              })}
-            </ol>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
       )}
@@ -552,7 +526,8 @@ export function SectionClients() {
             {ETUDES.map((p, i) => (
               <article
                 key={p.slug}
-                className="reveal grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
+                id={p.slug}
+                className="reveal grid scroll-mt-28 items-center gap-10 lg:grid-cols-12 lg:gap-14"
               >
                 <div
                   className={`relative lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}
@@ -845,6 +820,51 @@ export function ProjetSuivant({ actuel }: { actuel: (typeof PROJETS)[number]["sl
           </span>
           <Fleche className="h-6 w-6 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
         </Link>
+      </div>
+    </section>
+  );
+}
+
+/** Accueil : les autres projets en cartes compactes (l'agence, puis chaque projet client). */
+export function SectionAutresProjets() {
+  const agence = PROJETS.find((p) => p.slug === "agence")!;
+  const cartes = [
+    { href: "/portfolio/agence", eyebrow: agence.eyebrow, titre: agence.titre, texte: "Une équipe d'agents IA qui travaille sur Primaps, chacun sur sa branche, sous mon contrôle.", image: agence.image, alt: agence.alt },
+    ...ETUDES.map((e) => ({
+      href: `/portfolio/projets-clients#${e.slug}`,
+      eyebrow: e.type,
+      titre: e.nom,
+      texte: e.accroche,
+      image: e.couverture,
+      alt: `Site ${e.nom}`,
+    })),
+  ];
+  return (
+    <section id="projets" className="section scroll-mt-24 pt-0" aria-labelledby="projets-titre">
+      <div className="wrap">
+        <p className="eyebrow">Projets</p>
+        <h2 id="projets-titre" className="h2 mt-4">Autres projets</h2>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {cartes.map((c) => (
+            <li key={c.href} className="reveal">
+              <Link href={c.href} className="pf-projet carte-laser lent pf-lueur group relative flex h-full flex-col overflow-hidden">
+                <span className="pf-spot" aria-hidden="true" />
+                <div className="pf-projet-visuel">
+                  <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1280px) 300px, (min-width: 640px) 46vw, 92vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <div className="relative flex flex-1 flex-col p-5">
+                  <p className="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">{c.eyebrow}</p>
+                  <h3 className="mt-2 text-[1.2rem] font-bold leading-tight text-[var(--fort)]">{c.titre}</h3>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--muted)]">{c.texte}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-[14.5px] font-semibold text-[var(--accent)]">
+                    Voir le projet
+                    <Fleche className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
