@@ -40,7 +40,8 @@ const COLONNES = [
 
 export function Footer() {
   // Portfolio de candidature : pas de marque ni de SIRET, juste mon nom.
-  if (usePathname() === "/portfolio") {
+  const chemin = usePathname();
+  if (chemin === "/portfolio" || chemin.startsWith("/portfolio/")) {
     return (
       <footer className="border-t border-[var(--line)] bg-[var(--bg-2)]">
         <p className="wrap py-8 text-center text-[13.5px] text-[var(--faint)]">

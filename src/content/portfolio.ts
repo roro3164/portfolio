@@ -8,51 +8,31 @@ export const CANDIDATURE = {
   demoPrimaps: "https://www.primaps.fr/invite/portfolio",
 };
 
-/** Le concept de Primaps en 4 temps, avec les fonctions de l'offre (lib/marketing/formules.ts de Primaps). */
+/** Le concept de Primaps en 4 temps : uniquement des fonctions construites et présentes dans le code. */
 export const CONCEPT_PRIMAPS = [
   {
     titre: "Être trouvé",
-    resume: "Fiche Google soignée, présence sur les autres annuaires et position suivie sur Google Maps.",
+    resume: "Fiche Google gérée depuis Primaps et position mesurée sur Google Maps, rue par rue.",
     icone: "trouve",
-    points: [
-      "Fiche Google optimisée",
-      "À jour sur Bing, Apple Plans, TripAdvisor et PagesJaunes",
-      "Recommandé quand on demande à ChatGPT où manger",
-      "Carte des positions sur Google Maps et suivi de la visibilité",
-    ],
+    points: ["Fiche Google Business Profile connectée en OAuth", "Position mesurée sur une grille de 49 points", "Vues, appels, itinéraires et clics suivis"],
   },
   {
     titre: "Donner envie",
-    resume: "Réponses aux avis aidées par l'IA, site et menu QR multilingues, un post par semaine.",
+    resume: "Réponses aux avis préparées par l'IA, site créé depuis la fiche Google, publications Google.",
     icone: "envie",
-    points: [
-      "Réponses aux avis Google en moins de 48 h, aidées par l'IA",
-      "Site en plusieurs langues, choisi parmi les templates",
-      "Menu QR multilangue",
-      "1 post par semaine sur Instagram, Facebook et la fiche Google",
-    ],
+    points: ["Réponses aux avis préparées par l'IA, validées avant envoi", "Site prérempli, choisi parmi 32 templates", "Publications sur la fiche Google"],
   },
   {
     titre: "Remplir la salle",
     resume: "Réservations et click & collect sans commission, plan de salle en direct pendant le service.",
     icone: "salle",
-    points: [
-      "Réservations sans commission",
-      "Plan de salle en direct pendant le service",
-      "Click & collect payé en ligne, sans commission",
-      "Boutons « Réserver » et « Commander » sur la fiche Google",
-    ],
+    points: ["Réservations sans commission, plan de salle à l'échelle", "Click & collect payé en ligne avec Stripe", "Menu QR des tables"],
   },
   {
     titre: "Faire revenir",
-    resume: "Roulette au comptoir, carte de fidélité dans le téléphone, relances et bilan mensuel.",
+    resume: "Roulette au comptoir, carte de fidélité Google Wallet, relances et bilan mensuel.",
     icone: "revenir",
-    points: [
-      "Roulette au comptoir pour récolter plus d'avis",
-      "Carte de fidélité dans le portefeuille du téléphone",
-      "Promos, relances par e-mail et parrainage",
-      "Bilan mensuel",
-    ],
+    points: ["Roulette au comptoir", "Carte de fidélité Google Wallet, parrainage", "Promos et relances par e-mail, bilan mensuel"],
   },
 ] as const;
 
@@ -434,7 +414,7 @@ export const COMPETENCES: Competence[] = [
     preuves: [
       { projet: "Primaps", texte: "Dashboard complet en clair et sombre, du téléphone au grand écran, pensé pour le coup de feu." },
       { projet: "Templates", texte: "Plus de 30 templates de sites, chacun avec sa direction artistique, ses composants et ses animations." },
-      { projet: "Figma", texte: "Maquettes, prototypes et design system en tokens, repris tels quels dans le code." },
+      { projet: "Figma", texte: "Maquettes et prototypes, puis un design system en variables CSS partagé par tout le produit." },
     ],
     outils: ["Figma", "Design system", "Prototypage", "Recherche utilisateur", "Accessibilité"],
   },
@@ -494,7 +474,7 @@ export const COMPETENCES: Competence[] = [
     preuves: [
       { projet: "Bistrot des Musées", texte: "Site et fiche Google suivis : deux fois plus d'apparitions sur Google, 2e sur Maps pour « bistrot Montpellier »." },
       { projet: "LumiNice", texte: "14 900 redirections et données structurées pour garder le référencement de l'ancien site." },
-      { projet: "Primaps", texte: "Tests unitaires et de bout en bout, intégration continue, déploiement sur Vercel, erreurs suivies avec Sentry." },
+      { projet: "Primaps", texte: "Plus de 450 fichiers de tests Vitest, une centaine de scénarios Playwright, intégration continue, Sentry." },
     ],
     outils: ["SEO technique", "SEO local", "Vitest", "Playwright", "Vercel", "Sentry"],
   },
@@ -524,7 +504,7 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
       { projet: "Langage visuel", texte: "Tickets de caisse, ardoise, carte de fidélité, roue cadeau : des objets que le restaurateur connaît." },
       { projet: "Responsive", texte: "Du téléphone de 375 px au grand écran, contrastes et cibles tactiles vérifiés." },
     ],
-    outils: ["Figma", "Design tokens", "Dark mode", "Responsive", "WCAG"],
+    outils: ["Design tokens", "Dark mode", "Responsive", "Accessibilité"],
   },
   {
     titre: "Front-end",
@@ -545,7 +525,7 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
     accroche: "Une seule source de vérité, isolée client par client.",
     preuves: [
       { projet: "Multi-établissements", texte: "Chaque client isolé par Row Level Security dans Postgres." },
-      { projet: "Données reliées", texte: "Un plat ou un horaire changé une fois l'est sur le site, en commande et au menu QR." },
+      { projet: "Données reliées", texte: "Un plat ou un horaire changé une fois l'est sur le site, en commande et au menu QR des tables." },
       { projet: "Réservations", texte: "Plan de salle à l'échelle, placement automatique des tables, rappels planifiés." },
     ],
     outils: ["Supabase", "PostgreSQL", "RLS", "pg_cron", "API REST"],
@@ -570,7 +550,7 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
     preuves: [
       { projet: "Avis", texte: "Réponses rédigées par Claude, toujours relues et validées par le restaurateur." },
       { projet: "Carte", texte: "Carte papier importée depuis une photo, fautes corrigées automatiquement." },
-      { projet: "Agence", texte: "Une équipe d'agents IA qui m'assiste au quotidien, présentée plus bas." },
+      { projet: "Agence", texte: "Une équipe d'agents IA qui m'assiste au quotidien (voir le projet Agence IA)." },
     ],
     outils: ["Claude API", "Gemini", "Prompt engineering", "Humain dans la boucle"],
   },
@@ -580,8 +560,8 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
     icone: "qualite",
     accroche: "Un outil de service ne doit jamais tomber pendant le coup de feu.",
     preuves: [
-      { projet: "Tests", texte: "Unitaires et de bout en bout, contrôles visuels automatiques à chaque largeur d'écran." },
-      { projet: "Production", texte: "Erreurs suivies en direct, sauvegardes vérifiées, déploiement continu." },
+      { projet: "Tests", texte: "Plus de 450 fichiers de tests Vitest et une centaine de scénarios Playwright." },
+      { projet: "Production", texte: "Erreurs suivies avec Sentry, déploiement continu sur Vercel, 150 migrations SQL versionnées." },
     ],
     outils: ["Vitest", "Playwright", "Sentry", "GitHub Actions", "Vercel"],
   },
@@ -608,10 +588,10 @@ export const DEMARCHE_PRIMAPS = {
   ],
   principes: [
     "Partir du terrain : visites de restaurants et retours des restaurateurs qui utilisent Primaps.",
-    "Garder le plus simple : une fonction utilisée par 1 % des gens n'a pas sa place.",
-    "Tout relier : la fiche Google remplit le site, la carte alimente le site et les commandes.",
-    "Un écran se comprend en plein service, un geste par action.",
-    "Un seul design system pour tout le produit, du téléphone au grand écran, en clair et en sombre.",
-    "Chaque retouche validée en capture à chaque largeur, tests Vitest et contrôles Playwright.",
+    "Garder le plus simple : une fonction rarement utilisée n'a pas sa place dans l'interface.",
+    "Tout relier : la fiche Google préremplit le site, la carte alimente le site, les commandes et le menu QR.",
+    "Un écran se comprend en plein service : une action par carte, un geste par action.",
+    "Un seul design system pour les 10 rubriques, du téléphone au grand écran, en clair et en sombre.",
+    "Tester avant de livrer : plus de 450 fichiers de tests Vitest, une centaine de scénarios Playwright, 150 migrations SQL versionnées."
   ],
 };

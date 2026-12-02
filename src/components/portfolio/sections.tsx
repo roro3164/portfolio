@@ -191,6 +191,15 @@ export function SectionHero() {
               Je conçois et je code des sites, un SaaS et des agents IA, du
               design de l&apos;interface jusqu&apos;à la base de données.
             </p>
+            <p className="mt-4 text-[15px] text-[var(--muted)]">
+              Recherche un poste ou une mission en développement full-stack, IA
+              ou UI/UX, à {SITE.ville} ou Toulouse.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {["Next.js", "TypeScript", "Supabase / PostgreSQL", "Claude et Gemini", "Shopify"].map((t) => (
+                <li key={t} className="vp-puce">{t}</li>
+              ))}
+            </ul>
             <div className="mt-9">
               <Liens />
             </div>
