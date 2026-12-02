@@ -189,8 +189,9 @@ export function SectionHero() {
             </h1>
             <p className="lead mt-6 max-w-2xl">
               Je crée des SaaS et des sites internet : tableaux de bord,
-              sites vitrines, boutiques en ligne. Je dessine les écrans, je
-              les code en React et Next.js, et je les mets en ligne.
+              sites vitrines, boutiques en ligne. Je pars du besoin réel des
+              utilisateurs, je dessine des écrans simples et efficaces dans
+              Figma, puis je les code en React et Next.js.
             </p>
             <p className="mt-4 text-[15px] text-[var(--muted)]">
               Recherche un poste ou une mission en développement full-stack, IA

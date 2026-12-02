@@ -410,13 +410,13 @@ export const COMPETENCES: Competence[] = [
     titre: "Design UI/UX",
     couleur: "violet",
     icone: "design",
-    accroche: "Je dessine avant de coder, et je valide sur le terrain.",
+    accroche: "Comprendre le vrai besoin avant de dessiner, puis des écrans sobres qui font gagner du temps.",
     preuves: [
-      { projet: "Primaps", texte: "Dashboard complet en clair et sombre, du téléphone au grand écran, pensé pour le coup de feu." },
-      { projet: "Templates", texte: "Plus de 30 templates de sites, chacun avec sa direction artistique, ses composants et ses animations." },
-      { projet: "Figma", texte: "Maquettes et prototypes, puis un design system en variables CSS partagé par tout le produit." },
+      { projet: "Recherche utilisateur", texte: "Observer le terrain et poser les bonnes questions pour trouver le besoin réel derrière la demande exprimée." },
+      { projet: "Primaps", texte: "Des écrans sobres et efficaces, pensés pour le coup de feu : une action par carte, l'essentiel sans défilement." },
+            { projet: "Figma", texte: "Composants, variables et prototypes interactifs pour tester un parcours avant de le coder." },
     ],
-    outils: ["Figma", "Design system", "Prototypage", "Recherche utilisateur", "Accessibilité"],
+    outils: ["Figma", "Composants et variables", "Prototypage", "Entretiens utilisateurs", "Design system"],
   },
   {
     titre: "Front-end",
@@ -488,7 +488,7 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
     icone: "ux",
     accroche: "Partir de ce que vit un restaurateur pendant le service.",
     preuves: [
-      { projet: "Terrain", texte: "Visites de restaurants et retours des restaurateurs qui l'utilisent, pris en compte un par un." },
+      { projet: "Terrain", texte: "Observer le service en restaurant et poser les bonnes questions pour trouver le vrai besoin derrière chaque demande." },
       { projet: "Mise en route", texte: "5 étapes : la fiche Google préremplit le site, la carte et les horaires." },
       { projet: "Coup de feu", texte: "L'essentiel du service visible sans défilement, sur ordinateur comme sur tablette." },
     ],
