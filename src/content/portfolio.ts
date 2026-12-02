@@ -581,8 +581,8 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
 /** Démarche et résultats, chiffres réels. */
 export const DEMARCHE_PRIMAPS = {
   chiffres: [
-    { valeur: "×2", libelle: "d'apparitions sur Google pour un restaurant partenaire" },
-    { valeur: "+56 %", libelle: "d'appels reçus par ce restaurant en 3 mois" },
+    { valeur: "×2", libelle: "d'apparitions sur Google pour le Bistrot des Musées" },
+    { valeur: "+56 %", libelle: "d'appels reçus par le restaurant en 3 mois" },
     { valeur: "174", libelle: "clics vers son site en 3 mois" },
     { valeur: "2e", libelle: "sur Google Maps pour « bistrot Montpellier »" },
   ],
