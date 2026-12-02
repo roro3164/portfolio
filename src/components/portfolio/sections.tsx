@@ -188,8 +188,10 @@ export function SectionHero() {
               <span className="grad">&amp; designer</span>.
             </h1>
             <p className="lead mt-6 max-w-2xl">
-              Je conçois et je code des sites, un SaaS et des agents IA, du
-              design de l&apos;interface jusqu&apos;à la base de données.
+              Je conçois et développe des produits web de bout en bout, de la
+              maquette à la mise en production. Mon projet principal :
+              Primaps, un SaaS pour restaurants que j&apos;ai construit seul,
+              de l&apos;interface à la base de données.
             </p>
             <p className="mt-4 text-[15px] text-[var(--muted)]">
               Recherche un poste ou une mission en développement full-stack, IA
