@@ -64,6 +64,8 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
   const racine = useRef<HTMLDivElement>(null);
   const [aLEcran, setALEcran] = useState(false);
   const [vivant, setVivant] = useState<string | null>(null);
+  // Deux sites complets qui tournent ralentissent la page : le vrai site ne démarre que quand on vise un écran.
+  const [actif, setActif] = useState(false);
   useEffect(() => {
     const el = racine.current;
     if (!el) return;
@@ -72,13 +74,14 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
     return () => io.disconnect();
   }, []);
   useEffect(() => {
-    if (!aLEcran) {
+    if (!aLEcran || !actif) {
       setVivant(null);
+      if (!aLEcran) setActif(false);
       return;
     }
     const t = window.setTimeout(() => setVivant(src), 450);
     return () => window.clearTimeout(t);
-  }, [src, aLEcran]);
+  }, [src, aLEcran, actif]);
   // Captures des templates voisins chargées d'avance : la flèche affiche tout de suite le suivant.
   useEffect(() => {
     for (const k of [(i + 1) % n, (i - 1 + n) % n]) {
@@ -111,7 +114,13 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
       </div>
 
       {/* Le même template, ordinateur et téléphone : l'iPhone posé devant le MacBook. */}
-      <div className="vt-scene">
+      <div
+        className="vt-scene"
+        data-actif={actif || undefined}
+        onPointerEnter={() => setActif(true)}
+        onFocus={() => setActif(true)}
+        onClick={() => setActif(true)}
+      >
         <span className="vt-halo" aria-hidden="true" />
         {large && (
           <Macbook className="vt-mac">
@@ -122,6 +131,12 @@ export function VitrineTemplates({ metiers }: { metiers: DemoMetier[] }) {
           <Ecran src={vivant === src ? src : null} poster={poster(i, "m")} largeur={390} hauteur={844} titre={`${nom}, version téléphone`} />
         </Iphone>
         <span className="vt-sol" aria-hidden="true" />
+        {!actif && (
+          <span className="vt-indice" aria-hidden="true">
+            <span className="vt-indice-souris">Survolez l&apos;écran pour faire défiler le vrai site</span>
+            <span className="vt-indice-doigt">Touchez l&apos;écran pour faire défiler le vrai site</span>
+          </span>
+        )}
       </div>
 
       <div className="vt-pilote">
