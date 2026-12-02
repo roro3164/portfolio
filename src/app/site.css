@@ -2208,3 +2208,9 @@ a.tuile:hover {
 .vt-indice-doigt { display: none; }
 @media (hover: none) { .vt-indice-souris { display: none; } .vt-indice-doigt { display: inline; } }
 @media (max-width: 767px) { .vt-indice { bottom: 8%; font-size: 12.5px; } }
+
+/* Portfolio : cartes projets de l'accueil */
+.pf-projet { --radius: 24px; }
+.pf-projet-visuel { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); }
+@media (min-width: 1024px) { .pf-projet-large .pf-projet-visuel { aspect-ratio: auto; min-height: 360px; border-bottom: 0; border-left: 1px solid var(--line); } }
+.pf-suivant { --radius: 24px; }
