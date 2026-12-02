@@ -432,7 +432,7 @@ export const COMPETENCES: Competence[] = [
     icone: "design",
     accroche: "Je dessine avant de coder, et je valide sur le terrain.",
     preuves: [
-      { projet: "Primaps", texte: "Dashboard complet en clair et sombre, du téléphone au grand écran, confronté à un panel de 50 restaurateurs." },
+      { projet: "Primaps", texte: "Dashboard complet en clair et sombre, du téléphone au grand écran, pensé pour le coup de feu." },
       { projet: "Templates", texte: "Plus de 30 templates de sites, chacun avec sa direction artistique, ses composants et ses animations." },
       { projet: "Figma", texte: "Maquettes, prototypes et design system en tokens, repris tels quels dans le code." },
     ],
@@ -508,7 +508,7 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
     icone: "ux",
     accroche: "Partir de ce que vit un restaurateur pendant le service.",
     preuves: [
-      { projet: "Terrain", texte: "Visites en restaurant et panel de 50 restaurateurs : 54 irritants relevés, traités un par un." },
+      { projet: "Terrain", texte: "Visites de restaurants et retours des restaurateurs qui l'utilisent, pris en compte un par un." },
       { projet: "Mise en route", texte: "5 étapes : la fiche Google préremplit le site, la carte et les horaires." },
       { projet: "Coup de feu", texte: "L'essentiel du service visible sans défilement, sur ordinateur comme sur tablette." },
     ],
@@ -592,7 +592,7 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
     accroche: "Un produit vendu et utilisé, pas une maquette.",
     preuves: [
       { projet: "Offre", texte: "Tarification à 49 € et 99 € par mois, site de vente primaps.fr, démo en lecture seule." },
-      { projet: "Résultats", texte: "+100 % d'interactions Google en 3 mois au Bistrot des Musées." },
+      { projet: "Résultats", texte: "Au Bistrot des Musées : deux fois plus d'apparitions sur Google et +56 % d'appels en 3 mois." },
     ],
     outils: ["Product management", "Pricing", "SEO local", "Go-to-market"],
   },
@@ -601,13 +601,13 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
 /** Démarche et résultats, chiffres réels. */
 export const DEMARCHE_PRIMAPS = {
   chiffres: [
-    { valeur: "≈ 50", libelle: "restaurateurs en panel" },
-    { valeur: "54", libelle: "retours traités un par un" },
-    { valeur: "+100 %", libelle: "d'interactions sur la fiche du Bistrot des Musées en 3 mois" },
+    { valeur: "×2", libelle: "d'apparitions sur Google pour le Bistrot des Musées" },
+    { valeur: "+56 %", libelle: "d'appels reçus par le restaurant en 3 mois" },
+    { valeur: "174", libelle: "clics vers son site en 3 mois" },
     { valeur: "2e", libelle: "sur Google Maps pour « bistrot Montpellier »" },
   ],
   principes: [
-    "Partir du terrain : visites de restaurants et panel d'une cinquantaine de restaurateurs.",
+    "Partir du terrain : visites de restaurants et retours des restaurateurs qui utilisent Primaps.",
     "Garder le plus simple : une fonction utilisée par 1 % des gens n'a pas sa place.",
     "Tout relier : la fiche Google remplit le site, la carte alimente le site et les commandes.",
     "Un écran se comprend en plein service, un geste par action.",
