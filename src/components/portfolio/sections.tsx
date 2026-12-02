@@ -188,9 +188,9 @@ export function SectionHero() {
               <span className="grad">&amp; designer</span>.
             </h1>
             <p className="lead mt-6 max-w-2xl">
-              Je conçois des interfaces, je les développe en React, Next.js
-              et TypeScript, et je les mets en production avec leur back-end :
-              API, base de données, paiements et intégrations IA.
+              Je crée des SaaS et des sites internet : tableaux de bord,
+              sites vitrines, boutiques en ligne. Je dessine les écrans, je
+              les code en React et Next.js, et je les mets en ligne.
             </p>
             <p className="mt-4 text-[15px] text-[var(--muted)]">
               Recherche un poste ou une mission en développement full-stack, IA
