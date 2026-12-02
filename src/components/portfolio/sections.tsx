@@ -188,13 +188,12 @@ export function SectionHero() {
               <span className="grad">&amp; designer</span>.
             </h1>
             <p className="lead mt-6 max-w-2xl">
-              Profil multi-casquette : je crée des SaaS, des sites internet et
-              des boutiques en ligne, du besoin de l&apos;utilisateur jusqu&apos;au
-              référencement. UX et design dans Figma, développement React et
-              Next.js, e-commerce Shopify, SEO et intégrations IA : par exemple
-              un logiciel de gestion pour restaurants, ou des boutiques de
-              plusieurs milliers de produits synchronisées avec les
-              fournisseurs.
+              Je crée des SaaS, des sites internet et des boutiques en ligne,
+              et je prends en charge toute la chaîne : comprendre le besoin,
+              dessiner les écrans dans Figma, les développer en React et
+              Next.js, puis faire venir les visiteurs grâce au SEO. Du logiciel
+              de gestion pour restaurants aux boutiques Shopify de plusieurs
+              milliers de produits.
             </p>
             <p className="mt-4 text-[15px] text-[var(--muted)]">
               Recherche un poste ou une mission en développement full-stack, IA
