@@ -12,11 +12,12 @@ import { Logo } from "./Logo";
 import { BasculeTheme } from "./BasculeTheme";
 
 const SOMMAIRE_PORTFOLIO = [
-  { href: "#primaps", label: "Primaps" },
-  { href: "#agence", label: "Agence d'agents IA" },
-  { href: "#templates", label: "Templates" },
-  { href: "#clients", label: "Projets clients" },
-  { href: "#competences", label: "Compétences" },
+  { href: "/portfolio#parcours", label: "À propos" },
+  { href: "/portfolio#competences", label: "Compétences" },
+  { href: "/portfolio#primaps", label: "Primaps" },
+  { href: "/portfolio/agence", label: "Agence IA" },
+  { href: "/portfolio#templates", label: "Templates" },
+  { href: "/portfolio/projets-clients", label: "Projets clients" },
 ];
 
 export function Header() {
@@ -43,7 +44,7 @@ export function Header() {
   const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`);
 
   // Portfolio (candidatures) : le header ne mène qu'aux sections de la page, jamais au reste du site.
-  const portfolio = chemin === "/portfolio";
+  const portfolio = chemin === "/portfolio" || chemin.startsWith("/portfolio/");
   const liens = portfolio ? SOMMAIRE_PORTFOLIO : NAV;
 
   return (
@@ -55,9 +56,9 @@ export function Header() {
         }`}
       >
         {portfolio ? (
-          <a href="#contenu" className="text-[17px] font-bold tracking-tight text-[var(--fort)]">
+          <Link href="/portfolio" className="text-[17px] font-bold tracking-tight text-[var(--fort)]">
             {SITE.fondateur}
-          </a>
+          </Link>
         ) : (
           <Logo hauteur={28} href="/" />
         )}
