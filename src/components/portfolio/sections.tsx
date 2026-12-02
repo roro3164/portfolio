@@ -391,7 +391,8 @@ export function SectionPrimaps({ page = false }: { page?: boolean }) {
             <div>
               <p className="eyebrow">Ma démarche</p>
               <h3 className="h2 mt-4">Du terrain à l&apos;écran</h3>
-              <dl className="pf-chiffres mt-10">
+              <p className="eyebrow mt-10">Restaurant partenaire</p>
+              <dl className="pf-chiffres mt-6">
                 {DEMARCHE_PRIMAPS.chiffres.map((c) => (
                   <div key={c.libelle}>
                     <dt className="text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-none tracking-tight text-[var(--fort)]">{c.valeur}</dt>
@@ -427,6 +428,7 @@ export function SectionPrimaps({ page = false }: { page?: boolean }) {
             </>
           ) : (
             <div className="mt-16">
+              <p className="eyebrow mb-6">Restaurant partenaire</p>
               <dl className="pf-chiffres pf-chiffres-ligne">
                 {DEMARCHE_PRIMAPS.chiffres.map((c) => (
                   <div key={c.libelle}>
