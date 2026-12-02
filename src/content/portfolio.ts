@@ -42,7 +42,7 @@ export const VISITE_PRIMAPS = [
     id: "aujourdhui",
     numero: "01 · Aujourd'hui",
     titre: "Tout le service sur un seul écran",
-    texte: "C'est l'écran d'arrivée, pensé pour le coup de feu : il tient sans défilement sur ordinateur. Les commandes à accepter s'affichent comme des tickets de caisse, avec les réservations du jour, les avis sans réponse, le plat du jour sur l'ardoise et les chiffres du mois. Chaque carte mène à une seule action, en un geste.",
+    texte: "Le premier écran du restaurateur résume sa journée et tient sans défilement sur ordinateur. Les commandes à accepter s'affichent comme des tickets de caisse, avec les réservations du jour, les avis sans réponse, le plat du jour sur l'ardoise et les chiffres du mois. Chaque carte mène à une seule action, en un geste.",
     points: ["Sans défilement sur ordinateur", "Tickets, ardoise : les objets du métier", "Une action par carte", "Clair et sombre"],
     src: "/portfolio/primaps/m-aujourdhui.webp",
     srcSombre: "/portfolio/primaps/m-aujourdhui-sombre.webp",
@@ -413,7 +413,7 @@ export const COMPETENCES: Competence[] = [
     accroche: "Comprendre le vrai besoin avant de dessiner, puis des écrans sobres qui font gagner du temps.",
     preuves: [
       { projet: "Recherche utilisateur", texte: "Observer le terrain et poser les bonnes questions pour trouver le besoin réel derrière la demande exprimée." },
-      { projet: "Primaps", texte: "Des écrans sobres et efficaces, pensés pour le coup de feu : une action par carte, l'essentiel sans défilement." },
+      { projet: "Primaps", texte: "Des écrans sobres et efficaces : une action par carte, l'essentiel visible sans défilement." },
             { projet: "Figma", texte: "Composants, variables et prototypes interactifs pour tester un parcours avant de le coder." },
     ],
     outils: ["Figma", "Composants et variables", "Prototypage", "Entretiens utilisateurs", "Design system"],
@@ -558,7 +558,7 @@ export const COMPETENCES_PRIMAPS: Competence[] = [
     titre: "Qualité et production",
     couleur: "vert",
     icone: "qualite",
-    accroche: "Un outil de service ne doit jamais tomber pendant le coup de feu.",
+    accroche: "Un outil utilisé en plein service doit rester fiable.",
     preuves: [
       { projet: "Tests", texte: "Plus de 450 fichiers de tests Vitest et une centaine de scénarios Playwright." },
       { projet: "Production", texte: "Erreurs suivies avec Sentry, déploiement continu sur Vercel, 150 migrations SQL versionnées." },
