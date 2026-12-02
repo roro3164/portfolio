@@ -5,7 +5,9 @@ import {
   SectionContact,
   SectionHero,
   SectionParcours,
+  SectionPrimaps,
   SectionProjets,
+  SectionTemplates,
 } from "@/components/portfolio/sections";
 
 // Portfolio de candidature : pas dans le menu ni dans le sitemap, non indexé.
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Accueil du portfolio : qui je suis, mon parcours, mes compétences, puis un résumé de chaque projet. */
+/** Accueil du portfolio : qui je suis, mon parcours, mes compétences, Primaps et les templates en étapes, puis les autres projets. */
 export default function Portfolio() {
   return (
     <div className="pf">
@@ -25,7 +27,9 @@ export default function Portfolio() {
       <SectionHero />
       <SectionParcours />
       <SectionCompetences />
-      <SectionProjets />
+      <SectionPrimaps />
+      <SectionTemplates />
+      <SectionProjets seulement={["agence", "projets-clients"]} titre="Autres projets" />
       <SectionContact />
     </div>
   );

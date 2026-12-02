@@ -14,7 +14,7 @@ export default function Page() {
     <div className="pf">
       <FondPortfolio />
       <RetourPortfolio />
-      <SectionPrimaps />
+      <SectionPrimaps page />
       <ProjetSuivant actuel="primaps" />
       <SectionContact />
     </div>

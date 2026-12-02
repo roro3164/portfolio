@@ -14,7 +14,7 @@ export default function Page() {
     <div className="pf">
       <FondPortfolio />
       <RetourPortfolio />
-      <SectionTemplates />
+      <SectionTemplates page />
       <ProjetSuivant actuel="templates" />
       <SectionContact />
     </div>

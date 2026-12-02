@@ -14,9 +14,9 @@ import { BasculeTheme } from "./BasculeTheme";
 const SOMMAIRE_PORTFOLIO = [
   { href: "/portfolio#parcours", label: "À propos" },
   { href: "/portfolio#competences", label: "Compétences" },
-  { href: "/portfolio/primaps", label: "Primaps" },
+  { href: "/portfolio#primaps", label: "Primaps" },
   { href: "/portfolio/agence", label: "Agence IA" },
-  { href: "/portfolio/templates", label: "Templates" },
+  { href: "/portfolio#templates", label: "Templates" },
   { href: "/portfolio/projets-clients", label: "Projets clients" },
 ];
 

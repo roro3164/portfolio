@@ -215,7 +215,8 @@ export function SectionHero() {
   );
 }
 
-export function SectionPrimaps() {
+export function SectionPrimaps({ page = false }: { page?: boolean }) {
+  const Titre = page ? "h1" : "h2";
   return (
     <>
       <section
@@ -227,9 +228,9 @@ export function SectionPrimaps() {
           <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
               <p className="eyebrow">SaaS</p>
-              <h1 id="primaps-titre" className="h2 mt-4">
+              <Titre id="primaps-titre" className="h2 mt-4">
                 <LogoPrimaps /> : le logiciel tout-en-un des restaurants
-              </h1>
+              </Titre>
               <p className="lead mt-5 max-w-2xl">
                 Un restaurant jongle d&apos;habitude entre une fiche Google, un
                 site, un outil de réservation, une plateforme de commande et une
@@ -446,7 +447,8 @@ export function SectionAgence() {
   );
 }
 
-export function SectionTemplates() {
+export function SectionTemplates({ page = false }: { page?: boolean }) {
+  const Titre = page ? "h1" : "h2";
   return (
     <>
       {TEMPLATES.length > 0 && (
@@ -457,10 +459,10 @@ export function SectionTemplates() {
         >
           <div className="wrap">
             <p className="eyebrow">Design de templates</p>
-            <h1 id="templates-titre" className="h2 mt-4 max-w-3xl">
+            <Titre id="templates-titre" className="h2 mt-4 max-w-3xl">
               {TEMPLATES.length} templates de sites, chacun avec sa direction
               artistique
-            </h1>
+            </Titre>
             <p className="lead mt-5 max-w-2xl">
               Restaurants, snacks, pizzerias, fleuristes, boulangerie… Je les
               dessine et je les intègre dans le constructeur de Primaps, à
@@ -775,21 +777,22 @@ export const PROJETS = [
 ] as const;
 
 /** Accueil : un court résumé de chaque projet, chacun mène à sa page. */
-export function SectionProjets() {
+export function SectionProjets({ seulement, titre = "Ce que j'ai construit" }: { seulement?: string[]; titre?: string } = {}) {
+  const liste = seulement ? PROJETS.filter((p) => seulement.includes(p.slug)) : PROJETS;
   return (
     <section id="projets" className="section scroll-mt-24 pt-0" aria-labelledby="projets-titre">
       <div className="wrap">
         <p className="eyebrow">Projets</p>
-        <h2 id="projets-titre" className="h2 mt-4">Ce que j&apos;ai construit</h2>
-        <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {PROJETS.map((p, i) => (
-            <li key={p.slug} className={`reveal ${i === 0 ? "md:col-span-2 xl:col-span-3" : i === 3 ? "md:col-span-2 xl:col-span-1" : ""}`}>
+        <h2 id="projets-titre" className="h2 mt-4">{titre}</h2>
+        <ul className={`mt-10 grid gap-5 md:grid-cols-2 ${liste.length === 4 ? "xl:grid-cols-3" : ""}`}>
+          {liste.map((p, i) => (
+            <li key={p.slug} className={`reveal ${liste.length === 4 && i === 0 ? "md:col-span-2 xl:col-span-3" : liste.length === 4 && i === 3 ? "md:col-span-2 xl:col-span-1" : ""}`}>
               <Link
                 href={`/portfolio/${p.slug}`}
-                className={`pf-projet carte-laser lent pf-lueur group relative grid h-full overflow-hidden ${i === 0 ? "pf-projet-large lg:grid-cols-[1.15fr_0.85fr]" : ""}`}
+                className={`pf-projet carte-laser lent pf-lueur group relative grid h-full overflow-hidden ${liste.length === 4 && i === 0 ? "pf-projet-large lg:grid-cols-[1.15fr_0.85fr]" : ""}`}
               >
                 <span className="pf-spot" aria-hidden="true" />
-                <div className={`pf-projet-visuel ${i === 0 ? "lg:order-2" : ""}`}>
+                <div className={`pf-projet-visuel ${liste.length === 4 && i === 0 ? "lg:order-2" : ""}`}>
                   <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1024px) 640px, 92vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
                 </div>
                 <div className="relative flex flex-col p-6 sm:p-8">
