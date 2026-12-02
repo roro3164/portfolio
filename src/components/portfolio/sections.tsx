@@ -220,18 +220,29 @@ export function SectionPrimaps({ page = false }: { page?: boolean }) {
               <Titre id="primaps-titre" className="h2 mt-4">
                 <LogoPrimaps /> : le logiciel tout-en-un des restaurants
               </Titre>
+              {page ? (
+                <>
               <p className="lead mt-5 max-w-2xl">
-                Un restaurant jongle d&apos;habitude entre une fiche Google, un
-                site, un outil de réservation, une plateforme de commande et une
-                carte de fidélité en papier, qui ne se parlent pas. Primaps
-                réunit tout dans un seul tableau de bord et relie chaque étape :
-                le client qui le trouve sur Google réserve sur son site, puis
-                revient grâce à sa carte de fidélité.
-              </p>
-              <p className="mt-4 text-[15px] text-[var(--faint)]">
-                Conçu, designé et développé seul, de la base de données à
-                l&apos;interface.
-              </p>
+                  Un restaurant jongle d&apos;habitude entre une fiche Google, un
+                  site, un outil de réservation, une plateforme de commande et une
+                  carte de fidélité en papier, qui ne se parlent pas. Primaps
+                  réunit tout dans un seul tableau de bord et relie chaque étape :
+                  le client qui le trouve sur Google réserve sur son site, puis
+                  revient grâce à sa carte de fidélité.
+                </p>
+                <p className="mt-4 text-[15px] text-[var(--faint)]">
+                  Conçu, designé et développé seul, de la base de données à
+                  l&apos;interface.
+                </p>
+                  </>
+              ) : (
+                <p className="lead mt-5 max-w-2xl">
+                  Fiche Google, site, réservations, commandes et fidélité réunis
+                  dans un seul tableau de bord, et reliés entre eux. Conçu,
+                  designé et développé seul, de la base de données à
+                  l&apos;interface.
+                </p>
+              )}
             </div>
             <div className="lg:justify-self-end">
               {CANDIDATURE.demoPrimaps ? (
@@ -248,6 +259,7 @@ export function SectionPrimaps({ page = false }: { page?: boolean }) {
             </div>
           </div>
 
+          {page ? (
           <ol className="boucle mt-14">
             {CONCEPT_PRIMAPS.map((c, i) => {
               const Icone = ICONES_CONCEPT[c.icone];
@@ -270,6 +282,24 @@ export function SectionPrimaps({ page = false }: { page?: boolean }) {
               );
             })}
           </ol>
+          ) : (
+            <ol className="reveal card pf-verre pf-lueur relative mt-12 grid gap-7 overflow-hidden !p-6 sm:!p-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              <span className="pf-spot" aria-hidden="true" />
+              {CONCEPT_PRIMAPS.map((c, i) => {
+                const Icone = ICONES_CONCEPT[c.icone];
+                return (
+                  <li key={c.titre} className="relative">
+                    <span className="flex items-center gap-2.5 font-mono text-[12.5px] text-[var(--accent)]">
+                      <Icone className="h-4 w-4" aria-hidden="true" />
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-2 text-[17px] font-semibold text-[var(--fort)]">{c.titre}</h3>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--muted)]">{c.resume}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
 
           <div className="mt-24 max-w-2xl">
             <p className="eyebrow">Le produit en vrai</p>
@@ -293,6 +323,7 @@ export function SectionPrimaps({ page = false }: { page?: boolean }) {
             </div>
           ) : null}
 
+          {page && (
           <div className="reveal mt-16 grid items-center gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
             <div className="mx-auto w-[230px] lg:mx-0">
               <Iphone>
@@ -338,7 +369,10 @@ export function SectionPrimaps({ page = false }: { page?: boolean }) {
               </ul>
             </div>
           </div>
+          )}
 
+          {page ? (
+            <>
           {/* Démarche et résultats */}
           <div className="mt-24 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
@@ -377,6 +411,23 @@ export function SectionPrimaps({ page = false }: { page?: boolean }) {
               <CarteCompetence key={c.titre} c={c} />
             ))}
           </ul>
+            </>
+          ) : (
+            <div className="mt-16">
+              <dl className="pf-chiffres pf-chiffres-ligne">
+                {DEMARCHE_PRIMAPS.chiffres.map((c) => (
+                  <div key={c.libelle}>
+                    <dt className="text-[clamp(1.7rem,3vw,2.3rem)] font-bold leading-none tracking-tight text-[var(--fort)]">{c.valeur}</dt>
+                    <dd className="mt-2 text-[14px] leading-snug text-[var(--muted)]">{c.libelle}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link href="/portfolio/primaps" className="group mt-10 inline-flex items-center gap-2 font-semibold text-[var(--accent)]">
+                Voir le projet en détail : démarche, compétences mobilisées, côté client
+                <Fleche className="transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          )}
         </div>
       </section>
     </>

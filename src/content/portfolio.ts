@@ -12,6 +12,7 @@ export const CANDIDATURE = {
 export const CONCEPT_PRIMAPS = [
   {
     titre: "Être trouvé",
+    resume: "Fiche Google soignée, présence sur les autres annuaires et position suivie sur Google Maps.",
     icone: "trouve",
     points: [
       "Fiche Google optimisée",
@@ -22,6 +23,7 @@ export const CONCEPT_PRIMAPS = [
   },
   {
     titre: "Donner envie",
+    resume: "Réponses aux avis aidées par l'IA, site et menu QR multilingues, un post par semaine.",
     icone: "envie",
     points: [
       "Réponses aux avis Google en moins de 48 h, aidées par l'IA",
@@ -32,6 +34,7 @@ export const CONCEPT_PRIMAPS = [
   },
   {
     titre: "Remplir la salle",
+    resume: "Réservations et click & collect sans commission, plan de salle en direct pendant le service.",
     icone: "salle",
     points: [
       "Réservations sans commission",
@@ -42,6 +45,7 @@ export const CONCEPT_PRIMAPS = [
   },
   {
     titre: "Faire revenir",
+    resume: "Roulette au comptoir, carte de fidélité dans le téléphone, relances et bilan mensuel.",
     icone: "revenir",
     points: [
       "Roulette au comptoir pour récolter plus d'avis",
