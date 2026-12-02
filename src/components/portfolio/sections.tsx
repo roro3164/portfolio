@@ -26,6 +26,7 @@ import {
 import Link from "next/link";
 import { DuoAppareils, Iphone, Macbook } from "@/components/site/Appareils";
 import { Clip } from "@/components/site/Clip";
+import { MurTemplates } from "@/components/site/MurTemplates";
 import { VitrineTemplates } from "@/components/site/VitrineTemplates";
 import { VisitePrimaps } from "@/components/site/VisitePrimaps";
 import { LogoPrimaps } from "@/components/site/LogoPrimaps";
@@ -44,7 +45,6 @@ import {
   PARCOURS,
   PRINCIPES_DESIGN,
   VISITE_PRIMAPS,
-  VISITE_TEMPLATES,
   TEMPLATES,
 } from "@/content/portfolio";
 import { ETUDES } from "@/content/projets";
@@ -459,8 +459,8 @@ export function SectionTemplates({ page = false }: { page?: boolean }) {
               communs : chaque texte et chaque photo se modifie au clic.
             </p>
           </div>
-          <div className="wrap mt-12">
-            <VisitePrimaps etapes={VISITE_TEMPLATES} />
+          <div className="mt-12">
+            <MurTemplates templates={TEMPLATES} />
           </div>
           <div className="wrap">
             <div className="reveal card pf-verre pf-lueur relative mt-14 overflow-hidden !p-5 sm:!p-8 lg:!p-10">
