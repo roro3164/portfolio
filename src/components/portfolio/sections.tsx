@@ -30,7 +30,6 @@ import {
 import Link from "next/link";
 import { DuoAppareils, Iphone, Macbook } from "@/components/site/Appareils";
 import { Clip } from "@/components/site/Clip";
-import { MurTemplates } from "@/components/site/MurTemplates";
 import { VitrineTemplates } from "@/components/site/VitrineTemplates";
 import { VisitePrimaps } from "@/components/site/VisitePrimaps";
 import { LogoPrimaps } from "@/components/site/LogoPrimaps";
@@ -49,6 +48,7 @@ import {
   PARCOURS,
   PRINCIPES_DESIGN,
   VISITE_PRIMAPS,
+  VISITE_TEMPLATES,
   TEMPLATES,
 } from "@/content/portfolio";
 import { ETUDES } from "@/content/projets";
@@ -315,17 +315,15 @@ export function SectionPrimaps() {
               </Iphone>
             </div>
             <div>
-              <p className="vp-numero">08 · Roulette et fidélité</p>
-              <h3 className="h3 mt-3">Faire revenir les clients</h3>
+              <p className="vp-numero">Côté client</p>
+              <h3 className="h3 mt-3">La roue et la carte, sur le téléphone du client</h3>
               <p className="mt-3 max-w-xl text-[16.5px] leading-relaxed text-[var(--muted)]">
-                Le client scanne le QR du comptoir, tourne la roue et gagne un
-                lot, puis ajoute sa carte de fidélité dans le portefeuille de son
-                téléphone. Chaque carte, à tampons ou à points, est générée aux
-                couleurs et au logo du restaurant. Promos, relances par e-mail et
-                parrainage s&apos;y ajoutent.
-              </p>
+                Ce que voit le client : la roue qui tourne après le scan du QR,
+                puis sa carte de fidélité, générée aux couleurs du restaurant,
+                à tampons ou à points, qui s&apos;ajoute au portefeuille de son
+                téléphone.</p>
               <ul className="mt-5 flex flex-wrap gap-2">
-                {["Roulette au comptoir", "Tampons ou points", "Portefeuille du téléphone", "Promos et relances par e-mail"].map((p) => (
+                {["Tampons ou points", "Portefeuille du téléphone", "Aux couleurs du restaurant"].map((p) => (
                   <li key={p} className="vp-puce">
                     {p}
                   </li>
@@ -470,8 +468,14 @@ export function SectionTemplates() {
               communs : chaque texte et chaque photo se modifie au clic.
             </p>
           </div>
-          <div className="mt-12">
-            <MurTemplates templates={TEMPLATES} />
+          <div className="wrap mt-20">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Les templates, un par un</p>
+              <h2 className="h2 mt-4">Dix directions artistiques</h2>
+            </div>
+            <div className="mt-6 lg:mt-0">
+              <VisitePrimaps etapes={VISITE_TEMPLATES} />
+            </div>
           </div>
           <div className="wrap">
             <div className="reveal card pf-verre pf-lueur relative mt-14 overflow-hidden !p-5 sm:!p-8 lg:!p-10">
