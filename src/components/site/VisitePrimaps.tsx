@@ -34,13 +34,11 @@ function Telephone({ etapes, active }: { etapes: EtapeVisite[]; active: number }
               <Image src={e.telSombre ?? e.tel} alt={`${e.alt}, sur téléphone`} fill sizes="170px" className="theme-img-sombre object-cover object-top" />
             </>
           ) : (
-            <Image
-              src="/portfolio/primaps/m-site-mobile.webp"
-              alt="Le site du Bistrot Fernand sur téléphone, créé avec Primaps"
-              width={390}
-              height={3200}
-              sizes="170px"
-              className="vp-defile"
+            <Clip
+              src="/portfolio/clips/site-mobile.mp4"
+              poster="/portfolio/clips/site-mobile.jpg"
+              label="Le site du Bistrot Fernand sur téléphone, créé avec Primaps"
+              className="h-full object-cover object-top"
             />
           )}
         </div>
