@@ -164,8 +164,8 @@ export function BandeauPrimaps() {
             </div>
             <a href={SITE.primaps} aria-label="Voir le site Primaps" className="relative block transition-transform duration-500 hover:-translate-y-1">
               <DuoAppareils
-                ordinateur={{ src: "/mockups/primaps-macbook-v2.webp", forme: "macbook-34", alt: "Page d'accueil de Primaps sur un MacBook" }}
-                telephone={{ src: "/realisations/primaps-mobile-v2.webp", forme: "iphone", alt: "Primaps sur iPhone" }}
+                ordinateur={{ src: "/mockups/primaps-macbook-v3.webp", forme: "macbook-34", alt: "Page d'accueil de Primaps sur un MacBook" }}
+                telephone={{ src: "/realisations/primaps-mobile-v3.webp", forme: "iphone", alt: "Primaps sur iPhone" }}
                 sizes="(min-width: 1024px) 560px, 92vw"
               />
             </a>

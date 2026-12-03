@@ -783,7 +783,7 @@ export const PROJETS = [
     texte:
       "Le logiciel tout-en-un des restaurants : fiche Google, site, réservations, commandes et fidélité reliés dans un seul tableau de bord. Conçu, designé et codé seul.",
     points: ["En service chez de vrais restaurants", "×2 d'apparitions sur Google", "Démo à tester en ligne"],
-    image: "/portfolio/primaps/pin-aujourdhui-sombre.webp",
+    image: "/portfolio/primaps/eclat-aujourdhui-sombre.webp",
     alt: "Le tableau de bord Primaps, écran Aujourd'hui",
   },
   {
