@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Une agence d'agents IA qui travaille sur Primaps : orchestrateur, chefs spécialisés, sous-agents.",
   alternates: { canonical: "/portfolio/agence" },
   robots: { index: false, follow: false },
-  ...partagePortfolio("/portfolio/agence", "Agence d'agents IA · Portfolio de Romain Mornet", "Une équipe d'agents IA qui travaille sur Primaps : orchestrateur, chefs spécialisés, sous-agents.", "/og/portfolio.jpg"),
+  ...partagePortfolio("/portfolio/agence", "Agence d'agents IA · Portfolio de Romain Mornet", "Une équipe d'agents IA qui travaille sur Primaps : orchestrateur, chefs spécialisés, sous-agents.", "/og/portfolio-v2.jpg"),
 };
 
 export default function Page() {

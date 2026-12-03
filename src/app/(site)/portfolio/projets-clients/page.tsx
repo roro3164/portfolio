@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Sites livrés pour des commerçants : LumiNice, Maison Ribier, Bistrot des Musées.",
   alternates: { canonical: "/portfolio/projets-clients" },
   robots: { index: false, follow: false },
-  ...partagePortfolio("/portfolio/projets-clients", "Projets clients · Portfolio de Romain Mornet", "Sites livrés pour des commerçants : LumiNice, Maison Ribier, Bistrot des Musées.", "/og/portfolio.jpg"),
+  ...partagePortfolio("/portfolio/projets-clients", "Projets clients · Portfolio de Romain Mornet", "Sites livrés pour des commerçants : LumiNice, Maison Ribier, Bistrot des Musées.", "/og/portfolio-v2.jpg"),
 };
 
 export default function Page() {

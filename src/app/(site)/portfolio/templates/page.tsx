@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Templates de sites par métier, chacun avec sa direction artistique, à tester en direct.",
   alternates: { canonical: "/portfolio/templates" },
   robots: { index: false, follow: false },
-  ...partagePortfolio("/portfolio/templates", "Templates de sites · Portfolio de Romain Mornet", "Templates de sites par métier, chacun avec sa direction artistique, à tester en direct.", "/og/portfolio.jpg"),
+  ...partagePortfolio("/portfolio/templates", "Templates de sites · Portfolio de Romain Mornet", "Templates de sites par métier, chacun avec sa direction artistique, à tester en direct.", "/og/portfolio-v2.jpg"),
 };
 
 export default function Page() {
