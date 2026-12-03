@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Projets de Romain Mornet : Primaps (SaaS pour restaurants), agence d'agents IA, templates de sites et boutiques e-commerce.",
   alternates: { canonical: "/portfolio" },
   robots: { index: false, follow: false },
-  ...partagePortfolio("/portfolio", "Portfolio : Romain Mornet, développeur full-stack et designer UI/UX", "SaaS, sites web et e-commerce : Primaps, templates, agents IA et projets clients.", "/og/portfolio.jpg"),
+  ...partagePortfolio("/portfolio", "Portfolio : Romain Mornet, développeur full-stack et designer UI/UX", "SaaS, sites web et e-commerce : Primaps, templates, agents IA et projets clients.", "/og/portfolio-v2.jpg"),
 };
 
 /** Accueil du portfolio : qui je suis, mon parcours, mes compétences, Primaps et les templates en étapes, puis les autres projets. */
