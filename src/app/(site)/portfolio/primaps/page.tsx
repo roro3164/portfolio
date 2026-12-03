@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Primaps, le logiciel tout-en-un des restaurants : visite des écrans, démarche et compétences mobilisées.",
   alternates: { canonical: "/portfolio/primaps" },
   robots: { index: false, follow: false },
-  ...partagePortfolio("/portfolio/primaps", "Primaps : SaaS pour restaurants, visite et démo en ligne", "Logiciel tout-en-un conçu et développé seul : fiche Google, site, réservations, commandes et fidélité. Démo à tester.", "/og/primaps.jpg"),
+  ...partagePortfolio("/portfolio/primaps", "Primaps : SaaS pour restaurants, visite et démo en ligne", "Logiciel tout-en-un conçu et développé seul : fiche Google, site, réservations, commandes et fidélité. Démo à tester.", "/og/primaps-v2.jpg"),
 };
 
 export default function Page() {
