@@ -2213,3 +2213,51 @@ a.tuile:hover {
 @media (min-width: 1024px) { .pf-projet-large .pf-projet-visuel { aspect-ratio: auto; min-height: 360px; border-bottom: 0; border-left: 1px solid var(--line); } }
 .pf-suivant { --radius: 24px; }
 @media (min-width: 1024px) { .pf-chiffres-ligne { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ── Portfolio : les boutons et les survols de Voxel TV, en violet ─────────────
+   Verre au repos ; au survol, la vitre violette, un halo et un petit ressort. */
+:root { --vx-ressort: linear(0, .24 8%, .66 18%, .98 28%, 1.09 37%, 1.10 43%, 1.04 58%, .995 74%, 1); --vx-halo: 0 0 20px 5px rgba(var(--m1), .72); --vx-halo-carte: 0 0 0 2px rgb(var(--m-clair)), 0 0 24px 8px rgba(var(--m1), .8);
+  --vx-verre: linear-gradient(rgba(38, 34, 60, .5), rgba(17, 15, 28, .55)); --vx-bord: rgba(var(--m-pale), .28); --vx-vitre: linear-gradient(rgba(106, 97, 196, .95), rgba(62, 55, 128, .95)); }
+:root[data-theme="clair"] { --vx-verre: linear-gradient(rgba(255, 255, 255, .9), rgba(244, 241, 255, .75)); --vx-bord: rgba(var(--m2), .32); --vx-halo: 0 0 20px 5px rgba(var(--m1), .5); --vx-halo-carte: 0 0 0 2px rgb(var(--m1)), 0 0 24px 8px rgba(var(--m1), .5); --vx-vitre: linear-gradient(rgb(var(--m1)), rgb(var(--m2))); }
+body:has(.pf) :is(.btn:not(.btn-primaps, .pf-faisceau-primaps), .pf-pilule, .bascule-theme) { transition: scale .3s cubic-bezier(.16, 1, .3, 1), color .12s, background-color .12s, border-color .12s, box-shadow .16s; }
+body:has(.pf) :is(.btn-ghost, .pf-pilule, .bascule-theme) { color: var(--fort); background: var(--vx-verre); border: 1px solid var(--vx-bord); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+.pf-pilule { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; text-align: left; }
+.pf-pilule svg { flex: none; color: var(--accent); transition: color .12s, translate .3s cubic-bezier(.16, 1, .3, 1); }
+.pf-pilule:is([aria-pressed="true"], .oui) { color: var(--fort); border-color: rgb(var(--m1)); background: linear-gradient(rgba(var(--m1), .34), rgba(var(--m1), .18)); }
+@media (hover: hover) {
+  body:has(.pf) :is(.btn:not(.btn-primaps, .pf-faisceau-primaps), .pf-pilule, .bascule-theme):hover, .pf-suivant:hover .pf-pilule { scale: 1.05; transition: scale .52s var(--vx-ressort), color .12s, border-color .12s, box-shadow .16s; }
+  body:has(.pf) :is(.btn-ghost, .pf-pilule, .bascule-theme):hover, .pf-suivant:hover .pf-pilule { color: #fff; background: var(--vx-vitre); border-color: rgb(var(--m-pale)); box-shadow: var(--vx-halo); }
+  body:has(.pf) .btn-primary:not(.btn-primaps, .pf-faisceau-primaps):hover { border-color: rgb(var(--m-pale)); box-shadow: var(--vx-halo), inset 0 1px 0 rgba(255, 255, 255, .3); }
+  .pf-pilule:hover svg, .pf-suivant:hover .pf-pilule svg { color: #fff; }
+  .pf-suivant:hover .pf-pilule svg { translate: 3px 0; }
+  body:has(.pf) .entete .lien-neon:hover { color: #fff; background: var(--vx-vitre); text-shadow: none; box-shadow: var(--vx-halo); }
+
+  /* Cartes : ressort, bord lumineux, reflet qui traverse l'image ; les voisines s'effacent */
+  .pf .pf-projet, .pf .pf-suivant { transition: scale .3s cubic-bezier(.16, 1, .3, 1), opacity .22s, box-shadow .3s; }
+  .pf .pf-projet:hover, .pf .pf-suivant:hover { z-index: 2; scale: 1.025; box-shadow: var(--vx-halo-carte); transition: scale .52s var(--vx-ressort), opacity .22s, box-shadow .16s; }
+  .pf .pf-suivant:hover { scale: 1.012; }
+  .pf .pf-verre:hover { border-color: rgb(var(--m-clair)); box-shadow: var(--vx-halo); }
+  .pf li.carte-laser { transition: box-shadow .3s; }
+  .pf li.carte-laser:hover { box-shadow: 0 0 20px 5px rgba(var(--l1), .6); transition: box-shadow .16s; }
+  .pf ul:has(> li > .pf-projet:hover) > li > .pf-projet:not(:hover) { opacity: .5; }
+  :is(.pf-projet-visuel, .pf-suivant-image)::after { content: ""; position: absolute; z-index: 1; inset: -20% -70%; pointer-events: none; background: linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, .26) 50%, transparent 56%); translate: -60% 0; opacity: 0; }
+  .pf-projet:hover .pf-projet-visuel::after, .pf-suivant:hover .pf-suivant-image::after { opacity: 1; translate: 60% 0; transition: translate .75s .06s cubic-bezier(.3, .6, .3, 1); }
+}
+
+/* Page en cours : la petite barre lumineuse du menu de Voxel */
+body:has(.pf) .entete .lien-neon { position: relative; }
+body:has(.pf) .entete .lien-neon[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: -1px; width: 20px; height: 3px; margin-left: -10px; border-radius: 4px; background: rgb(var(--m-clair)); box-shadow: 0 0 12px 2px rgba(var(--m1), .8); }
+
+/* Projet suivant : comme un titre mis en avant dans Voxel, l'image à droite se fond dans la carte */
+.pf-suivant { display: flex; align-items: center; min-height: 380px; overflow: hidden; }
+.pf-suivant-texte { position: relative; z-index: 2; width: min(100%, 540px); padding: 48px; }
+.pf-suivant-image { position: absolute; inset: 1.5px 1.5px 1.5px auto; width: 68%; overflow: hidden; border-radius: 0 22px 22px 0; -webkit-mask: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, .35) 26%, #000 55%); mask: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, .35) 26%, #000 55%); }
+@media (max-width: 767px) {
+  .pf-suivant { display: block; min-height: 0; }
+  .pf-suivant-image { display: block; position: relative; inset: auto; width: auto; margin: 1.5px 1.5px 0; aspect-ratio: 16 / 10; border-radius: 22px 22px 0 0; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+  .pf-suivant-texte { padding: 4px 24px 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.pf) :is(.btn, .pf-pilule, .bascule-theme, .pf-projet, .pf-suivant):hover, .pf-suivant:hover .pf-pilule { scale: 1 !important; }
+  :is(.pf-projet-visuel, .pf-suivant-image)::after { display: none; }
+}

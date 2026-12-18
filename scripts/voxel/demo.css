@@ -1,0 +1,6 @@
+/* Démo : l'image du titre tient lieu de vidéo. */
+.lecteur video { position: absolute; inset: 0; opacity: 0; }
+.d-scene { position: absolute; inset: 0; overflow: hidden; background: #000; } .d-scene i { position: absolute; inset: -2%; background: center/cover; animation: d-plan 40s ease-in-out infinite alternate; } .lecteur.pause .d-scene i { animation-play-state: paused; }
+@keyframes d-plan { from { transform: scale(1); } to { transform: scale(1.16) translate(-1.5%, 1%); } }
+.l-apercu > div { background: var(--d-image) center/cover !important; } #m-vlc { display: none; }
+.d-nuit { position: fixed; inset: 0; z-index: 999; background: #020303; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .35s; } .d-nuit::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c22f2f; position: absolute; bottom: 14px; } .d-nuit.oui { opacity: 1; pointer-events: auto; cursor: pointer; }

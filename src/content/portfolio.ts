@@ -379,6 +379,40 @@ export const AGENCE = {
   ],
 };
 
+/** Voxel TV : l'application d'origine, faite pour la maison. La démo est dans public/voxel, assemblée par scripts/voxel/fabriquer.mjs. */
+export const VOXEL = {
+  intro:
+    "Les applis vidéo noient les bons films dans la masse. J'ai conçu la mienne, pour chez moi : elle s'ouvre sur ce qu'on regardait, et tout se fait à la télécommande.",
+  usages: [
+    { titre: "Pensée pour la télécommande", texte: "Quatre flèches et OK. L'élément visé s'allume en turquoise, la grande image suit sans qu'on clique." },
+    { titre: "Trouver sans chercher", texte: "Un top du moment, des genres qui se combinent, et le nombre de titres qui change à chaque filtre." },
+    { titre: "« Alexa, mets Interstellar »", texte: "L'enceinte allume la télé, ouvre l'appli et lance le film là où on l'avait laissé." },
+    { titre: "Chacun son profil", texte: "Sa liste, ses reprises et ses recommandations, les mêmes sur tous les écrans de la maison." },
+  ],
+  travail: [
+    "Tout est parti de mon canapé : je regarde, je note ce qui gêne, je corrige, je réinstalle. L'interface, le parcours et les applications viennent de là, avec l'IA pour écrire le code.",
+    "C'est un projet personnel, utilisé chaque jour à la maison. La version iPhone n'a été essayée que sur simulateur. La démo est la vraie appli, avec un petit catalogue de films connus ; une image fixe remplace la vidéo.",
+  ],
+  stack: ["Kotlin / Jetpack Compose", "Fire TV et Android", "Electron (Mac et Windows)", "SwiftUI", "LG webOS", "Supabase", "Alexa"],
+};
+
+/** Estrade : l'application vidéo pour les pros. La démo est dans public/estrade, ses maisons sont fictives. */
+export const ESTRADE = {
+  intro:
+    "Une salle de sport, un studio ou un organisme de formation filme ses cours, puis les perd dans un dossier partagé. Estrade les range dans une appli à leur nom, sur la télé, le téléphone et l'ordinateur.",
+  usages: [
+    { titre: "À leur nom, à leurs couleurs", texte: "Logo, couleur et rubriques changent d'une maison à l'autre. Changez de maison juste au-dessus : c'est la même appli." },
+    { titre: "On reprend où on s'est arrêté", texte: "Une séance commencée sur le téléphone continue sur la télé, au même endroit." },
+    { titre: "Faite pour la télécommande", texte: "Sur la télé, tout se fait avec quatre flèches et OK. Essayez : cliquez dans l'écran, puis utilisez les flèches du clavier." },
+    { titre: "Sans les mains", texte: "« Alexa, dis à Estrade de mettre le cours de boxe. » La télé s'allume et la vidéo démarre, pratique avec des gants." },
+  ],
+  travail: [
+    "J'ai conçu l'interface, le parcours et les applications, avec l'IA pour écrire le code. Chaque support a ses propres écrans : on ne tient pas un téléphone comme on regarde une télé.",
+    "L'appli tourne chaque jour chez moi, sur la télé, le téléphone et l'ordinateur. La démo en reprend l'interface avec trois maisons fictives.",
+  ],
+  stack: ["Kotlin / Jetpack Compose", "Fire TV et Android", "SwiftUI", "Electron", "LG webOS", "Supabase", "Alexa"],
+};
+
 export type Template = {
   src: string;
   libelle: string;

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Estrade · démo</title>
+<style>
+:root{--a:#19c8c4;--c:#7cf3ef}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(100vw/96);background:#050607;color:#f2f7f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Roboto,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{height:100vh;overflow:hidden;position:relative}
+button,input{font:inherit;color:inherit;background:none;border:0;outline:0}button{cursor:pointer}
+svg{width:1.8rem;height:1.8rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.fond{position:absolute;inset:0;overflow:hidden}.fond img{position:absolute;right:0;top:0;width:84%;height:82%;object-fit:cover;object-position:70% 30%;opacity:0;transition:opacity .6s;animation:souffle 22s ease-in-out infinite alternate}.fond img.oui{opacity:1}
+@keyframes souffle{to{scale:1.06}}
+.fond:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050607 15%,#050607e6 30%,#05060780 48%,transparent 70%),linear-gradient(0deg,#050607 17%,#050607f0 30%,#05060766 48%,transparent 66%),radial-gradient(60% 34% at 100% 0,#050607c4,transparent)}
+.rail{position:absolute;z-index:5;left:0;top:0;bottom:0;width:5.2rem;padding:1.6rem 0;display:flex;flex-direction:column;align-items:center;gap:.7rem;background:linear-gradient(90deg,#050607,#050607b3)}
+.rail button{width:3.5rem;height:3.1rem;border-radius:1rem;display:grid;place-items:center;color:#93a2a4;border:.1rem solid transparent;transition:.16s}
+.rail .marque{color:var(--c);margin-bottom:1.2rem}.rail .marque svg{width:2.6rem;height:2.6rem}
+.rail button span{display:none}.rail .oui{color:var(--c);background:color-mix(in srgb,var(--a) 28%,transparent);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.rail .moi{margin-top:auto;width:2.6rem;height:2.6rem;border-radius:50%;background:color-mix(in srgb,var(--a) 60%,#050607);color:#fff;font-weight:700;font-size:1.2rem}
+.verre:hover,.verre:focus-visible,.rail button:hover,.rail button:focus-visible,.carte:hover .im,.carte:focus-visible .im,.puce:hover,.puce:focus-visible{border-color:var(--c);box-shadow:0 0 1.5rem color-mix(in srgb,var(--a) 65%,transparent)}
+.verre:hover,.verre:focus-visible,.puce:hover,.puce:focus-visible,.rail button:hover,.rail button:focus-visible{background:color-mix(in srgb,var(--a) 48%,#081214);color:#fff}
+.client{position:absolute;z-index:4;right:3rem;top:2.2rem;height:2.6rem}.client img{height:100%;display:block}.client{filter:drop-shadow(0 .1rem .8rem #000c)}.client b{font-size:2rem;font-weight:600;font-family:Georgia,serif;letter-spacing:-.01em}
+.vedette{position:absolute;z-index:3;left:7rem;top:0;height:30rem;width:52rem;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}.vedette>*{pointer-events:auto}
+.vedette h1{font-size:4.1rem;line-height:1.06;letter-spacing:-.025em;font-weight:750;text-wrap:balance;max-width:44rem}
+.meta{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem;font-size:1.4rem;color:#c9d4d5}.et{border:.1rem solid #ffffff59;border-radius:.6rem;padding:.2rem .8rem;font-size:1.15rem;font-weight:700;color:#e9f1f1}.et.a{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--a) 26%,transparent);border-radius:2rem}
+.vedette p{margin-top:1.1rem;font-size:1.5rem;line-height:1.45;color:#dde6e6;max-width:50rem;min-height:4.3rem}
+.avec{margin-top:.7rem;font-size:1.3rem;color:#93a2a4}.avec b{color:#f2f7f7;margin-right:.7rem}
+.actions{display:flex;gap:.9rem;margin-top:1.4rem}
+.verre{display:inline-flex;align-items:center;gap:.8rem;height:3.5rem;padding:0 1.8rem;border-radius:2rem;font-size:1.4rem;font-weight:650;background:#0b1a1dcc;border:.1rem solid color-mix(in srgb,var(--c) 38%,transparent);transition:.16s;white-space:nowrap}
+.verre.plein{background:linear-gradient(#fff,#e2f1f0);color:#071012;border-color:#fff}.verre svg{width:1.4rem;height:1.4rem}.verre.plein svg{fill:currentColor;stroke:none}
+.points{display:flex;gap:.8rem;height:1.6rem;margin-top:1rem;align-items:center}.points[hidden]{visibility:hidden;display:flex}.points button{width:.65rem;height:.65rem;border-radius:1rem;background:#ffffff47;padding:0;overflow:hidden;transition:width .26s}.points .oui{width:3.2rem}.points .oui i{display:block;height:100%;width:100%;border-radius:1rem;background:var(--c);transform-origin:left;animation:remplir 9s linear both}.pause .points i{animation-play-state:paused!important}
+@keyframes remplir{from{transform:scaleX(.12)}}
+.bas{position:absolute;z-index:3;left:5.2rem;right:0;top:32.2rem;bottom:0;overflow-y:auto;scrollbar-width:none;padding-bottom:3rem}.bas::-webkit-scrollbar,.defile::-webkit-scrollbar{display:none}
+.rangee h2{font-size:1.6rem;font-weight:700;padding:1.2rem 1.8rem .9rem}.defile{display:flex;gap:1.6rem;overflow-x:auto;scrollbar-width:none;padding:.7rem 1.8rem 1.6rem;scroll-padding:1.8rem}
+.carte{flex:none;width:20.5rem;text-align:left;padding:0}.im{position:relative;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;border:.15rem solid transparent;background:#0d1517;transition:.18s}.im img{width:100%;height:100%;object-fit:cover;display:block}.carte:hover .im,.carte:focus-visible .im{transform:scale(1.04)}
+.im:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050607e0)}.im em{position:absolute;z-index:1;right:.8rem;bottom:.8rem;font-style:normal;font-size:1.1rem;font-weight:650;color:#e9f1f1}.im u{position:absolute;z-index:2;left:.7rem;right:.7rem;bottom:.6rem;height:.35rem;border-radius:1rem;background:#ffffff40;overflow:hidden}.im u i{display:block;height:100%;background:var(--c);border-radius:1rem}.reprise .im em{bottom:1.5rem}
+.carte strong{display:block;font-size:1.35rem;font-weight:650;margin-top:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}.carte small{display:block;font-size:1.15rem;color:#93a2a4;margin-top:.1rem}
+.choix{display:flex;gap:.8rem;align-items:center;padding:1rem 1.8rem .6rem;flex-wrap:wrap}.puce{height:2.9rem;padding:0 1.4rem;border-radius:1.5rem;border:.1rem solid #ffffff2e;background:#0b1a1dcc;font-size:1.25rem;font-weight:600}.puce.oui{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--a) 26%,transparent)}
+.cherche{display:flex;align-items:center;gap:.8rem;height:2.9rem;padding:0 1.3rem;border-radius:1.5rem;border:.1rem solid #ffffff2e;background:#0b1a1dcc;width:19rem;font-size:1.25rem}.cherche:focus-within{border-color:var(--c)}.cherche svg{width:1.4rem;height:1.4rem;color:#93a2a4;flex:none}.cherche input{width:100%}.cherche input::placeholder{color:#93a2a4}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem 1.6rem;padding:1rem 3rem 2rem 1.8rem}.grille .carte{width:auto}.vide{padding:2rem 1.8rem;color:#93a2a4;font-size:1.4rem}
+.lecteur{position:absolute;inset:0;z-index:20;background:#000;overflow:hidden}.lecteur>img{width:100%;height:100%;object-fit:cover;animation:plan 40s linear both}@keyframes plan{from{scale:1.02}to{scale:1.22;translate:-2% 1%}}
+.lecteur:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d 4%,transparent 34%),linear-gradient(180deg,#000a,transparent 20%);pointer-events:none}
+.lecteur .haut,.lecteur .pied{position:absolute;z-index:2;left:3rem;right:3rem}.lecteur .haut{top:2.4rem;display:flex;gap:1.4rem;align-items:center;font-size:1.7rem;font-weight:650}.lecteur .pied{bottom:2.6rem}.temps{display:flex;gap:1.4rem;align-items:center;font-size:1.25rem;font-variant-numeric:tabular-nums}.ligne{flex:1;height:.6rem;border-radius:1rem;background:#ffffff40;position:relative;cursor:pointer}.ligne i{position:absolute;inset:0 auto 0 0;border-radius:1rem;background:var(--c)}.ligne s{position:absolute;top:0;width:.3rem;height:100%;background:#000}
+.chapitres{display:flex;gap:.9rem;margin-top:1.6rem}.chap{font-weight:600}
+@media(max-width:600px){html{font-size:calc(100vw/39)}body{overflow-y:auto;scrollbar-width:none;height:100vh}body::-webkit-scrollbar{display:none}
+.fond{position:absolute;height:50rem;inset:0 0 auto}.fond img{width:100%;height:100%;object-position:76% 30%}.fond:after{background:linear-gradient(0deg,#050607 3%,#050607c7 32%,transparent 66%),linear-gradient(180deg,#050607a6,transparent 22%)}
+.client{left:1.8rem;right:auto;top:5.4rem;height:2.4rem}.vedette{position:relative;left:0;width:auto;height:50rem;padding:0 1.8rem;align-items:center;text-align:center}.vedette h1{font-size:3.1rem;max-width:32rem}.meta{justify-content:center;font-size:1.3rem;flex-wrap:wrap;row-gap:.5rem}.vedette p,.avec{display:none}.actions{width:100%;gap:1rem}.actions .verre{flex:1;justify-content:center;height:4.4rem;border-radius:2.4rem;font-size:1.5rem;padding:0 1rem}.actions .extra{display:none}.points{margin-top:1.6rem}
+.bas{position:relative;left:0;top:0;overflow:visible;padding-bottom:10rem}.rangee h2{font-size:1.9rem;padding-top:1.8rem}.carte{width:22rem}.grille{grid-template-columns:1fr 1fr;padding-right:1.8rem;gap:1.8rem 1.2rem}.grille .im em{font-size:1.1rem}
+.enGrille .vedette,.enGrille .fond{height:0;min-height:0;overflow:hidden;padding:0}.enGrille .bas{padding-top:9rem}
+.rail{position:fixed;top:auto;left:1.6rem;right:1.6rem;bottom:2rem;width:auto;height:6.2rem;padding:0 .8rem;flex-direction:row;justify-content:space-around;border-radius:3.1rem;background:#0b1315e8;border:.1rem solid #ffffff24;backdrop-filter:blur(1.4rem)}.rail .marque,.rail .moi{display:none}.rail button{width:8rem;height:4.8rem;border-radius:2.4rem;gap:.2rem;font-size:1.05rem;font-weight:600}.rail button span{display:block}.rail svg{width:2rem;height:2rem}
+.verre:hover,.rail button:hover,.puce:hover{box-shadow:none}.lecteur{position:fixed}.lecteur .haut{top:5.4rem;left:1.8rem}.lecteur .pied{left:1.8rem;right:1.8rem;bottom:3.4rem}.chapitres{overflow-x:auto;scrollbar-width:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.points .oui i{animation-duration:9s!important}.fond img,.lecteur>img{animation:none}}
+</style></head>
+<body><div class="fond"><img alt=""><img alt=""></div><div class="client"></div><nav class="rail"></nav><section class="vedette"></section><main class="bas"></main>
+<script src="donnees.js"></script>
+<script>
+const $ = s => document.querySelector(s), q = new URLSearchParams(location.search), e = t => String(t).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')
+const S = { maison: '<path d="M2 9.4 10 2.2 18 9.4"/><path d="M4.2 8V17.6H15.8V8"/><path d="M8.2 17.4V12.2H11.8V17.4"/>', grille: '<rect x="1.6" y="1.6" width="7.2" height="7.2" rx="1.6"/><rect x="11.2" y="1.6" width="7.2" height="7.2" rx="1.6"/><rect x="1.6" y="11.2" width="7.2" height="7.2" rx="1.6"/><rect x="11.2" y="11.2" width="7.2" height="7.2" rx="1.6"/>', loupe: '<circle cx="8.4" cy="8.4" r="6"/><path d="M13 13 18 18"/>', coeur: '<path d="M4.4 2.4H15.6V17.6L10 13.4 4.4 17.6Z"/>', lire: '<path d="M5 2.6 16.6 10 5 17.4Z"/>', plus: '<path d="M10 3.4V16.6M3.4 10H16.6"/>', coche: '<path d="M3.4 10.6 8 15.2 16.8 5.2"/>', retour: '<path d="M12.6 3.4 6 10l6.6 6.6"/>', pause: '<path d="M6 3.4V16.6M14 3.4V16.6"/>', scene: '<path d="M1.8 16.6H18.2M4 12.4H16M6.2 8.2H13.8"/>' }
+const I = n => `<svg viewBox="0 0 20 20">${S[n]}</svg>`, petit = () => innerWidth <= 600
+let C, page = 'accueil', vu, rang = 0, minuterie, genre = '', mots = '', attente, pli
+const liste = new Set(), duree = t => t.prog ? t.duree : t.duree + ' min', par = img => C.tout.find(t => t.img === img)
+function fond(t) { const [a, b] = document.querySelectorAll('.fond img'), n = a.classList.contains('oui') ? b : a, o = n === a ? b : a; n.onload = () => { n.classList.add('oui'); o.classList.remove('oui') }; n.src = `img/${t.img}.webp` }
+const carte = (t, part) => `<button class="carte ${part ? 'reprise' : ''}" data-t="${t.img}"><div class="im"><img src="img/${t.img}-p.webp" alt="" loading="lazy"><em>${duree(t)}</em>${part ? `<u><i style="width:${part * 100}%"></i></u>` : ''}</div><strong>${e(t.titre)}</strong><small>${t.genre} · ${t.niveau}</small></button>`
+const rangee = (nom, cartes) => `<section class="rangee"><h2>${nom}</h2><div class="defile">${cartes}</div></section>`
+function vedette(t, carrousel) {
+  if (vu !== t) fond(t); vu = t; const neufs = C.tout.slice(0, 3), g = liste.has(t.img)
+  $('.vedette').innerHTML = `<h1>${e(t.titre)}</h1><div class="meta"><span class="et a">${t.prog ? (C.module || 'Programme') : 'Vidéo'}</span><span class="et">${t.niveau}</span><span>${duree(t)} · ${t.genre}</span></div><p>${e(t.texte)}</p><div class="avec"><b>Avec</b>${t.avec}</div>
+  <div class="actions"><button class="verre plein" data-f="lire">${I('lire')}Lecture</button><button class="verre" data-f="garder">${I(g ? 'coche' : 'plus')}Ma liste</button>${t.prog ? `<button class="verre extra" data-f="seances">${t.duree}</button>` : ''}</div>
+  <div class="points" ${carrousel ? '' : 'hidden'}>${neufs.map((_, i) => `<button data-p="${i}" aria-label="Nouveauté ${i + 1}" class="${i === rang ? 'oui' : ''}"><i></i></button>`).join('')}</div>`
+  clearTimeout(minuterie); const i = $('.points .oui i'); if (carrousel && i) i.onanimationend = () => { rang = (rang + 1) % 3; vedette(C.tout[rang], true) }
+}
+function bas() {
+  const b = $('.bas'); document.body.classList.toggle('enGrille', page !== 'accueil')
+  if (page === 'accueil') b.innerHTML = rangee('Reprendre', C.reprises.map(([i, p]) => carte(par(i), p)).join('')) + (liste.size ? rangee('Ma liste', [...liste].map(i => carte(par(i))).join('')) : '') + C.rangees.map(([n, f]) => rangee(n, C.tout.filter(f).map(t => carte(t)).join(''))).join('')
+  else if (page === 'seances') b.innerHTML = rangee(`${e(vu.titre)} · ${vu.duree}`, [...Array(parseInt(vu.duree))].map((_, i) => `<button class="carte" data-s="${i}"><div class="im"><img src="img/${C.tout[(C.tout.indexOf(vu) + i) % C.tout.length].img}-p.webp" alt="" loading="lazy"><em>${18 + (i * 7) % 15} min</em></div><strong>${i + 1}. ${(C.seances || ['On pose les bases', 'Le bon placement', 'Trouver le rythme', 'Un cran de plus', 'Enchaîner', 'Corriger les erreurs', 'Tenir la durée'])[i % 7]}</strong><small>${vu.avec}</small></button>`).join('')), document.body.classList.remove('enGrille')
+  else { const l = C.tout.filter(t => (page !== 'liste' || liste.has(t.img)) && (!genre || t.genre === genre) && (t.titre + t.avec + t.genre).toLowerCase().includes(mots.toLowerCase()))
+    if (!b.querySelector('.grille')) b.innerHTML = `<div class="choix"></div><div class="grille"></div>`
+    const ch = b.querySelector('.choix'); if (!ch.querySelector('input')) { ch.innerHTML = `<label class="cherche">${I('loupe')}<input placeholder="Rechercher" spellcheck="false" aria-label="Rechercher"></label><span class="puces" style="display:contents"></span>`; ch.querySelector('input').value = mots; ch.querySelector('input').oninput = ev => { mots = ev.target.value; bas() } }
+    ch.querySelector('.puces').innerHTML = [...new Set(C.tout.map(t => t.genre))].map(g => `<button class="puce ${g === genre ? 'oui' : ''}" data-g="${g}">${g}</button>`).join('') + (genre || mots ? '<button class="puce" data-f="vider">Tout effacer</button>' : '')
+    b.querySelector('.grille').innerHTML = l.map(t => carte(t)).join(''); b.querySelector('.grille').insertAdjacentHTML('beforeend', l.length ? '' : `<p class="vide">${page === 'liste' && !liste.size ? 'Ta liste est vide' : 'Aucune vidéo'}</p>`) }
+  $('.rail').innerHTML = `<button class="marque" data-v="accueil" aria-label="Estrade">${I('scene')}</button>` + [['accueil', 'maison', 'Accueil'], ['grille', 'grille', 'Explorer'], ['liste', 'coeur', 'Ma liste']].map(([v, i, n]) => `<button data-v="${v}" aria-label="${n}" class="${page === v || (page === 'seances' && v === 'accueil') ? 'oui' : ''}">${I(i)}<span>${n}</span></button>`).join('') + `<button class="moi" tabindex="-1">${C.moi}</button>`
+}
+function aller(v) { page = v; genre = mots = ''; $('.bas').innerHTML = ''; $('.bas').scrollTop = document.body.scrollTop = 0; if (v === 'accueil') vedette(C.tout[rang], true); bas() }
+function lecteur(t, n) {
+  const total = (t.prog ? 24 : t.duree) * 60; let pos = total * ((C.reprises.find(r => r[0] === t.img) || [0, 0])[1]), joue = true
+  const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, noms = C.chapitres || ['Échauffement', 'Démonstration', 'À toi', 'Retour au calme'], l = document.createElement('div'); l.className = 'lecteur'
+  l.innerHTML = `<img src="img/${t.img}.webp" alt=""><div class="haut"><button class="verre" data-x aria-label="Fermer">${I('retour')}</button><span>${e(t.titre)}${n != null ? ` · ${n + 1}` : ''}</span></div><div class="pied"><div class="temps"><button class="verre" data-j aria-label="Lecture ou pause">${I('pause')}</button><span class="t"></span><div class="ligne"><i></i>${[.2, .5, .8].map(x => `<s style="left:${x * 100}%"></s>`).join('')}</div><span>${mmss(total)}</span></div><div class="chapitres">${noms.map((x, i) => `<button class="puce chap" data-c="${[0, .2, .5, .8][i]}">${x}</button>`).join('')}</div></div>`
+  document.body.append(l); document.body.classList.add('pause'); l.querySelector('[data-j]').focus()
+  const dire = () => { l.querySelector('.t').textContent = mmss(pos); l.querySelector('.ligne i').style.width = pos / total * 100 + '%'; const p = pos / total, k = p >= .8 ? 3 : p >= .5 ? 2 : p >= .2 ? 1 : 0; l.querySelectorAll('.chap').forEach((c, i) => c.classList.toggle('oui', i === k)) }
+  const tic = setInterval(() => { if (joue) { pos = Math.min(total, pos + .25); dire() } }, 250); dire()
+  const fin = () => { clearInterval(tic); l.remove(); removeEventListener('keydown', echap); document.body.classList.remove('pause') }, echap = ev => { if (ev.key === 'Escape') fin() }; addEventListener('keydown', echap)
+  l.onclick = ev => { ev.stopPropagation(); const b = ev.target.closest('button'), g = ev.target.closest('.ligne'); if (g) { const r = g.getBoundingClientRect(); pos = total * (ev.clientX - r.left) / r.width; dire() } else if (b?.dataset.x != null) fin(); else if (b?.dataset.c) { pos = total * b.dataset.c; dire() } else if (b?.dataset.j != null) { joue = !joue; b.innerHTML = I(joue ? 'pause' : 'lire'); l.querySelector('img').style.animationPlayState = joue ? '' : 'paused' } }
+}
+function client(n) { C = CLIENTS[n]; rang = 0; liste.clear(); vu = null; const r = document.documentElement.style; r.setProperty('--a', C.accent); r.setProperty('--c', C.clair); $('.client').innerHTML = C.logo ? `<img src="${C.logo}" alt="${C.nom}">` : `<b>${C.nom}</b>`; document.querySelector('.lecteur')?.remove(); document.body.classList.remove('pause'); aller('accueil') }
+const viser = ev => { const c = ev.target.closest?.('.carte[data-t]'); clearTimeout(attente); if (!c || petit() || page === 'seances') return; attente = setTimeout(() => c.isConnected && vedette(par(c.dataset.t)), 220) }
+$('.bas').addEventListener('pointerover', viser); $('.bas').addEventListener('focusin', viser)
+document.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset
+  if (d.v) aller(d.v); else if (d.p) { rang = +d.p; vedette(C.tout[rang], true) } else if (d.t) lecteur(par(d.t)); else if (d.s) lecteur(vu, +d.s); else if (d.g) { genre = genre === d.g ? '' : d.g; bas() }
+  else if (d.f === 'vider') { genre = mots = ''; $('.cherche input').value = ''; bas() } else if (d.f === 'lire') lecteur(vu); else if (d.f === 'seances') { page = 'seances'; $('.bas').scrollTop = 0; vedette(vu); bas() }
+  else if (d.f === 'garder') { liste.has(vu.img) ? liste.delete(vu.img) : liste.add(vu.img); vedette(vu, !$('.points').hidden); if (page !== 'seances') bas() } })
+// Les flèches, comme une télécommande : on va au bouton le plus proche dans la direction demandée.
+addEventListener('keydown', ev => { const s = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key]; if (ev.key === 'Escape' && page !== 'accueil' && !$('.lecteur')) return aller('accueil'); if (!s || ev.target.matches('input')) return; ev.preventDefault()
+  const tous = [...($('.lecteur') || document).querySelectorAll('button:not([tabindex="-1"]),input')].filter(b => b.offsetParent), ici = tous.includes(document.activeElement) ? document.activeElement : null; if (!ici) return ($('.lecteur [data-j]') || $('.plein')).focus()
+  const m = b => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r] }, [x, y, o] = m(ici); let best, d0 = 1e9
+  for (const b of tous) { if (b === ici) continue; const [bx, by, r] = m(b), av = s[0] ? (bx - x) * s[0] : (by - y) * s[1]; if (av < 4 || (s[0] && (r.bottom < o.top + 2 || r.top > o.bottom - 2) && !ici.closest('.rail') && !b.closest('.rail'))) continue; const d = av + (s[0] ? Math.abs(by - y) : Math.abs((r.left < o.right && r.right > o.left) ? 0 : bx - x)) * 2; if (d < d0) d0 = d, best = b }
+  best?.focus({ preventScroll: true }); best?.scrollIntoView({ block: best.closest('.rangee') ? 'center' : 'nearest', inline: 'center', behavior: 'smooth' }) })
+addEventListener('message', ev => { if (ev.origin === location.origin && CLIENTS[ev.data?.client]) client(ev.data.client) })
+client(CLIENTS[q.get('c')] ? q.get('c') : 'force')
+</script></body></html>

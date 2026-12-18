@@ -27,6 +27,8 @@ import Link from "next/link";
 import { DuoAppareils, Iphone, Macbook } from "@/components/site/Appareils";
 import { Clip } from "@/components/site/Clip";
 import { MurTemplates } from "@/components/site/MurTemplates";
+import { VitrineEstrade } from "@/components/site/VitrineEstrade";
+import { EcransVoxel, VitrineVoxel } from "@/components/site/VitrineVoxel";
 import { VitrineTemplates } from "@/components/site/VitrineTemplates";
 import { VisitePrimaps } from "@/components/site/VisitePrimaps";
 import { LogoPrimaps } from "@/components/site/LogoPrimaps";
@@ -42,9 +44,11 @@ import {
   CONCEPT_PRIMAPS,
   COMPETENCES_PRIMAPS,
   DEMARCHE_PRIMAPS,
+  ESTRADE,
   PARCOURS,
   PRINCIPES_DESIGN,
   VISITE_PRIMAPS,
+  VOXEL,
   TEMPLATES,
 } from "@/content/portfolio";
 import { ETUDES } from "@/content/projets";
@@ -172,7 +176,7 @@ function Liens({ centre = false }: { centre?: boolean }) {
 export function SectionHero() {
   return (
     <>
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-x-clip">
         <div
           className="halo -right-40 top-10 h-[480px] w-[480px]"
           aria-hidden="true"
@@ -502,6 +506,82 @@ export function SectionAgence() {
   );
 }
 
+/** Bas des deux applis vidéo : les usages, mon travail, et le lien vers l'autre appli. */
+function AppliVideo({ appli, lien }: { appli: typeof ESTRADE; lien: { href: string; texte: string } }) {
+  return (
+    <>
+      <ul className="mt-16 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        {appli.usages.map((u) => (
+          <li key={u.titre} className="reveal border-t border-[rgba(var(--voile),0.14)] pt-6">
+            <h2 className="text-[1.3rem] font-bold leading-tight text-[var(--fort)]">{u.titre}</h2>
+            <p className="mt-3 max-w-[52ch] text-[16px] leading-relaxed text-[var(--muted)]">{u.texte}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="reveal mt-16 grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+        <h2 className="h2 !text-[clamp(1.7rem,3vw,2.4rem)]">Ce que j&apos;ai fait</h2>
+        <div>
+          {appli.travail.map((t) => (
+            <p key={t} className="mb-4 max-w-[62ch] text-[16.5px] leading-relaxed text-[var(--muted)]">{t}</p>
+          ))}
+          <div className="mt-7">
+            <Pastilles items={appli.stack} couleurs />
+          </div>
+          <Link href={lien.href} className="pf-pilule mt-8">
+            {lien.texte}
+            <Fleche />
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** Voxel TV : l'application d'origine, à essayer avec sa télécommande. */
+export function SectionVoxel() {
+  return (
+    <section id="voxel" className="section scroll-mt-24 !pt-6" aria-labelledby="voxel-titre">
+      <div className="wrap">
+        <p className="eyebrow">Projet personnel</p>
+        <h1 id="voxel-titre" className="h2 mt-4 max-w-3xl">
+          Voxel TV, l&apos;appli vidéo que j&apos;ai faite pour chez moi
+        </h1>
+        <p className="lead mt-5 max-w-2xl">{VOXEL.intro}</p>
+        <div className="mt-10">
+          <VitrineVoxel />
+        </div>
+        <div className="mt-20">
+          <h2 className="h2 max-w-2xl !text-[clamp(1.7rem,3vw,2.4rem)]">Commencé sur la télé, fini sur le téléphone</h2>
+          <div className="mt-10">
+            <EcransVoxel />
+          </div>
+        </div>
+        <p className="mt-8 text-center text-[13px] text-[var(--muted)]">Affiches, images et logos des films : TMDB. Démo sans vidéo, non approuvée ni certifiée par TMDB.</p>
+        <AppliVideo appli={VOXEL} lien={{ href: "/portfolio/estrade", texte: "Estrade, la même interface pour les pros" }} />
+      </div>
+    </section>
+  );
+}
+
+/** Estrade : l'application vidéo, à essayer dans la page. */
+export function SectionEstrade() {
+  return (
+    <section id="estrade" className="section scroll-mt-24 !pt-6" aria-labelledby="estrade-titre">
+      <div className="wrap">
+        <p className="eyebrow">Application vidéo</p>
+        <h1 id="estrade-titre" className="h2 mt-4 max-w-3xl">
+          Estrade, vos cours filmés dans votre propre appli
+        </h1>
+        <p className="lead mt-5 max-w-2xl">{ESTRADE.intro}</p>
+        <div className="mt-10">
+          <VitrineEstrade />
+        </div>
+        <AppliVideo appli={ESTRADE} lien={{ href: "/portfolio/voxel", texte: "Voxel TV, l'appli d'origine" }} />
+      </div>
+    </section>
+  );
+}
+
 export function SectionTemplates({ page = false }: { page?: boolean }) {
   const Titre = page ? "h1" : "h2";
   return (
@@ -797,6 +877,24 @@ export const PROJETS = [
     alt: "Le bureau de l'agence d'agents IA en pixel art",
   },
   {
+    slug: "voxel",
+    eyebrow: "Projet personnel",
+    titre: "Voxel TV",
+    texte: VOXEL.intro,
+    points: ["Pensée pour la télécommande", "Télé, téléphone, ordinateur", "Commande à la voix"],
+    image: "/voxel/accueil-tele.webp",
+    alt: "Accueil de Voxel TV",
+  },
+  {
+    slug: "estrade",
+    eyebrow: "Application vidéo",
+    titre: "Estrade",
+    texte: ESTRADE.intro,
+    points: ["Télé, téléphone, ordinateur", "Trois maisons à essayer", "Commande à la voix"],
+    image: "/estrade/apercu.webp",
+    alt: "Estrade sur une télé, aux couleurs d'une salle de sport",
+  },
+  {
     slug: "templates",
     eyebrow: "Design de templates",
     titre: `${TEMPLATES.length} templates de sites`,
@@ -878,23 +976,34 @@ export function ProjetSuivant({ actuel }: { actuel: (typeof PROJETS)[number]["sl
   return (
     <section className="section pt-0" aria-label="Projet suivant">
       <div className="wrap">
-        <Link href={`/portfolio/${p.slug}`} className="pf-suivant carte-laser lent pf-lueur group relative flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
+        <Link href={`/portfolio/${p.slug}`} className="pf-suivant carte-laser lent pf-lueur group relative">
           <span className="pf-spot" aria-hidden="true" />
-          <span>
-            <span className="eyebrow">Projet suivant</span>
-            <span className="mt-2 block text-[clamp(1.3rem,2vw,1.7rem)] font-bold text-[var(--fort)]">{p.titre}</span>
+          <span className="pf-suivant-image">
+            <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 900px, 92vw" className="object-cover object-top" />
           </span>
-          <Fleche className="h-6 w-6 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
+          <span className="pf-suivant-texte block">
+            <span className="eyebrow">Projet suivant</span>
+            <span className="mt-3 block text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-tight tracking-tight text-[var(--fort)]">{p.titre}</span>
+            <span className="mt-3 line-clamp-3 text-[15.5px] leading-relaxed text-[var(--prose)]">{p.texte}</span>
+            <span className="pf-pilule mt-6">
+              Voir le projet
+              <Fleche />
+            </span>
+          </span>
         </Link>
       </div>
     </section>
   );
 }
 
-/** Accueil : les autres projets en cartes compactes (l'agence, puis chaque projet client). */
+/** Accueil : les autres projets en cartes compactes (Voxel, Estrade, l'agence, puis chaque projet client). */
 export function SectionAutresProjets() {
   const agence = PROJETS.find((p) => p.slug === "agence")!;
+  const voxel = PROJETS.find((p) => p.slug === "voxel")!;
+  const estrade = PROJETS.find((p) => p.slug === "estrade")!;
   const cartes = [
+    { href: "/portfolio/voxel", eyebrow: voxel.eyebrow, titre: voxel.titre, texte: "L'appli vidéo que j'ai faite pour chez moi : télé, téléphone, ordinateur et commande à la voix.", image: voxel.image, alt: voxel.alt },
+    { href: "/portfolio/estrade", eyebrow: estrade.eyebrow, titre: estrade.titre, texte: "Les cours filmés d'une salle, d'un studio ou d'un organisme de formation, dans une appli à leur nom.", image: estrade.image, alt: estrade.alt },
     { href: "/portfolio/agence", eyebrow: agence.eyebrow, titre: agence.titre, texte: "Une équipe d'agents IA qui travaille sur Primaps, chacun sur sa branche, sous mon contrôle.", image: agence.image, alt: agence.alt },
     ...ETUDES.map((e) => ({
       href: `/portfolio/projets-clients#${e.slug}`,
@@ -910,13 +1019,13 @@ export function SectionAutresProjets() {
       <div className="wrap">
         <p className="eyebrow">Projets</p>
         <h2 id="projets-titre" className="h2 mt-4">Autres projets</h2>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {cartes.map((c) => (
             <li key={c.href} className="reveal">
               <Link href={c.href} className="pf-projet carte-laser lent pf-lueur group relative flex h-full flex-col overflow-hidden">
                 <span className="pf-spot" aria-hidden="true" />
                 <div className="pf-projet-visuel">
-                  <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1280px) 300px, (min-width: 640px) 46vw, 92vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1280px) 400px, (min-width: 640px) 46vw, 92vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
                 </div>
                 <div className="relative flex flex-1 flex-col p-5">
                   <p className="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">{c.eyebrow}</p>
